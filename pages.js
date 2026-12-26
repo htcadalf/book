@@ -30,8 +30,17 @@ const emblem=`<svg class="emblem" aria-hidden="true" viewBox="0 0 44 44" width="
 const logo=`<a class="brand" href="#home" aria-label="Home">${emblem}Home</a>`;
 let route='',pageName='',category='',part='',trail='',readingSize=19,zoomLevel=0;
 const nav=(id,label,selected)=>`<a href="#${id}" ${selected?'aria-current="page"':''}>${label}</a>`;
+const discussionURL='https://github.com/htcadalf/book/discussions';
+const discussionNotice='While the book repository is private, sign in to GitHub with an account that has access to it.';
+function discussionLink(label='GitHub Discussions',style=''){
+ return `<a class="forumLink ${style}" href="${discussionURL}" target="_blank" rel="noopener noreferrer" title="${discussionNotice}">${label} ${ic('external',15)}</a>`;
+}
+function discussionOptions(){
+ return `<div class="actions">${discussionLink('GitHub Discussions','btn primary')}<a class="btn outline" href="mailto:${authorEmail}">Email the author</a></div>
+  <small class="discussionNotice">${discussionNotice}</small>`;
+}
 function header(){return `<header class="mast"><div class="wrap line">${logo.replace('class="brand"','id="site-home" class="brand"')}
- <nav aria-label="Site">${nav('book','The book',['book','chapter','read','pdf','plate','grades','combined'].includes(category))}${nav('editions','Editions',['editions','history','draft'].includes(category))}${nav('about','About',['about','ai'].includes(category))}</nav>
+ <nav aria-label="Site">${nav('book','The book',['book','chapter','read','pdf','plate','grades','combined'].includes(category))}${nav('editions','Editions',['editions','history','draft'].includes(category))}${discussionLink('Discussions')}${nav('about','About',['about','ai'].includes(category))}</nav>
  <div class="extras"><a href="https://github.com/htcadalf/book" aria-label="GitHub repository">GitHub ${ic('external',15)}</a></div>
  </div></header>`}
 function sitePages(){return {...Volumes.routes,combined:['Part 1 · Combined v1.7',combined],ai:['Writing with AI',aiPage],grades:['Solution grading',gradePage],home:['Home',home],book:['The book',Volumes.catalogue],editions:['Editions',editions],rights:['Reading and sharing',rights],about:['About the book',about]}}
@@ -42,7 +51,7 @@ function revisionLine(){
  return `<small id="site-revision" class="siteRevision"><span>Site v${SiteRevision.version}</span>${revision}</small>`;
 }
 const authorEmail='htcadalf@gmail.com';
-function footer(){return `<footer class="siteFoot"><div class="wrap"><div class="line">${logo}<a href="#book">Read the book</a><a href="#editions">Editions</a><a href="#about">About</a><a href="mailto:${authorEmail}" title="${authorEmail}">Contact the author</a><a href="https://github.com/htcadalf/book">GitHub</a><button data-top>Top ${ic('up',15)}</button></div>
+function footer(){return `<footer class="siteFoot"><div class="wrap"><div class="line">${logo}<a href="#book">Read the book</a><a href="#editions">Editions</a>${discussionLink('Discussions')}<a href="#about">About</a><a href="mailto:${authorEmail}" title="${authorEmail}">Contact the author</a><a href="https://github.com/htcadalf/book">GitHub</a><button data-top>Top ${ic('up',15)}</button></div>
  <div class="line footSmall"><span class="siteCopyright">Copyright © 2026 Gabriel Borden, MD. All rights reserved.</span><span>Free to read, download and print for personal use. Please share links.</span><a href="#rights">Reading and sharing</a>${revisionLine()}</div></div></footer>`}
 const button=(id,label,kind='primary')=>`<a class="btn ${kind}" href="#${id}">${label}</a>`;
 const pdfDownload=(ed=latest,label='Download PDF',cls='outline')=>`<a class="btn ${cls}" href="${ed.file}?v=${ed.digest.slice(0,12)}" download>${ic('down',17)} ${label}</a>`;
@@ -118,7 +127,7 @@ ${Volumes.homeTwo()}
   <div><h2 id="invitation-title">An invitation</h2></div>
   <div>
     <p id="repair-invitation" class="big">If the book touches on your field, please critique the sections you know best. Everyone is welcome to ask questions, challenge an argument or point out an error.</p>
-    <div class="actions"><a class="btn outline" href="mailto:${authorEmail}">Contact the author ${ic('arrow')}</a></div>
+    ${discussionOptions()}
   </div>
 </div></section></main>`}
 function combined(){return `<main class="wrap page split book">
@@ -185,6 +194,8 @@ function about(){
   <section class="aiCopy">${lib.aiWriting.replace('<h2>', '<h2 id="writing">')}${button('ai','Read “Writing with AI” on its own '+ic('arrow',16),'textLink')}</section>
   <section>${bio(2,'biography')}</section>
   <section>${heading('invitation','An invitation')}${lib.invite}
+   ${discussionLink('GitHub Discussions','btn primary')}
+   <small class="discussionNotice">${discussionNotice}</small>
    <p id="private-correspondence">For private correspondence, email <a href="mailto:${authorEmail}">${authorEmail}</a>.</p>
    </section>
  </article></main>`
@@ -192,7 +203,8 @@ function about(){
 function aiPage(){return `<main class="narrow page copy aiPage">${tag('About the book &nbsp; / &nbsp; Gabriel Borden, MD')}
 <article class="aiCopy">${lib.aiWriting.replace('<h2>Writing with AI</h2>','<h1>Writing with <em>AI</em></h1>')}</article>
 <h2>An invitation</h2>${lib.invite}
-<div class="actions"><a class="btn primary" href="mailto:${authorEmail}">Contact the author ${ic('arrow',17)}</a>${button('book','Read the book','outline')}</div>
+${discussionOptions()}
+${button('book','Read the book '+ic('arrow',16),'textLink')}
 </main>`}
 function rights(){return `<main class="narrow page copy">${tag('Copyright and permissions')}<h1>Reading and sharing</h1><p>© 2026 Gabriel Borden. All rights reserved.</p><p>You’re welcome to read the book for free, download a copy for personal use, print it for personal use, and share links to the book, its chapters, and individual editions.</p><p>Please link to the edition you’re discussing so your readers can find the same text. For other uses, including redistribution of the files, translation, and adaptation, please ask for permission unless the law already permits your use.</p><p>Material credited to others remains subject to its own terms.</p>
 <p><a href="mailto:${authorEmail}">Request permission</a></p>${button('editions','See editions '+ic('arrow'),'textLink')}</main>`}

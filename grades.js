@@ -27,8 +27,10 @@ const GradeReader=(()=>{
      <div><button data-type="-1" aria-label="Smaller text">A−</button><button data-type="1" aria-label="Larger text">A+</button></div>
      ${pdf(true)}<a href="#grades" class="appendixTop">Contents ${ic('up',15)}</a>
     </div>
-    <div class="fileFacts"><div>Appendix ${a.version} &nbsp;·&nbsp; ${a.pages} PDF pages<br><span><time datetime="${a.time}" title="DigiCert timestamp">${date} · ${a.time.slice(11,19)} UTC</time></span></div></div>
-    <div id="reader" class="chapterText assessments" style="--reading:${readingSize}px"></div>
+    <div class="fileFacts"><div>Part 2 &nbsp;·&nbsp; Solution grading appendix ${a.version} &nbsp;·&nbsp; ${a.pages} PDF pages<br><span><time datetime="${a.time}" title="DigiCert timestamp">${date} · ${a.time.slice(11,19)} UTC</time></span></div></div>
+    <div id="reader" class="chapterText assessments" style="--reading:${readingSize}px">
+     <p class="summary">Each block assesses the evidence for one proposed solution. It explains which steps have been demonstrated and what remains to be shown for the solution as a whole.</p>
+    </div>
     <div class="leafEnd"><a href="#book">All chapters</a><a href="#grades">Appendix contents ↑</a></div>
    </div></main>`;
  }
@@ -66,6 +68,12 @@ const GradeReader=(()=>{
   if(!model){
    $('#gradeNav').hidden=true;
    reader.innerHTML='<p class="notice">The appendix could not be loaded. Reload the page or download the PDF above.</p>';return;
+  }
+  // Use the reader's short introduction and keep the edition's links, legend and assessments.
+  const intro=model.text.querySelector('.intro');
+  if(intro){
+   intro.querySelectorAll(':scope > .kicker,:scope > h1,:scope > .summary').forEach(el=>el.remove());
+   intro.prepend(reader.querySelector('.summary'));
   }
   reader.replaceChildren(...model.text.children);
   nav.replaceChildren(...model.nav.querySelectorAll(':scope > h3,:scope > details'));

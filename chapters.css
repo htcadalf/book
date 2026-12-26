@@ -243,8 +243,7 @@
 #gradeGroups a:last-child{margin-bottom:12px}
 #gradeGroups a:hover,#gradeGroups a[aria-current]{color:var(--green);border-color:var(--rust);background:#eef1e7}
 #reader.assessments{font:400 var(--reading,19px)/1.6 var(--serif);color:var(--ink);overflow-wrap:anywhere}
-#reader.assessments .intro{padding:2em 0}
-#reader.assessments .intro h1{margin:.18em 0 .35em;line-height:1.06;letter-spacing:-.045em;text-wrap:balance}
+#reader.assessments .intro{padding:.25em 0 2em}
 #reader.assessments .intro p{margin:.85em 0}
 #reader.assessments .summary{font-size:1.14em;line-height:1.45}
 #reader.assessments .screen,#reader.assessments footer{font:500 15px/1.55 var(--sans);color:var(--muted)}
@@ -272,8 +271,6 @@
  #reader.assessments .legend{display:block;padding:1em;font-size:15px}
  #reader.assessments dt:not(:first-child){margin-top:.8em}
  #reader.assessments .screen{font-size:14px;gap:8px}
- #reader.assessments .intro{padding-top:1.2em}
- #reader.assessments .intro h1{font-size:37px}
  .gradeListing .readEntry{grid-template-columns:minmax(0,1fr);gap:4px}
  .gradeListing .readEntry small{font-size:12px}
 }
@@ -300,3 +297,8 @@
 @container (min-width:950px){
  .readingGuide:has(.platformContents)>div:first-child{position:sticky;top:calc(var(--barH) + 30px)}
 }
+
+.forumLink{display:inline-flex;align-items:center;gap:4px}
+.readerNav .forumLink:hover,.siteFoot .forumLink:hover{text-decoration:underline;text-underline-offset:3px}
+.discussionNotice{display:block;margin:1em 0;font:400 15px/1.5 var(--sans);color:var(--muted);max-width:65ch;text-wrap:pretty}
+@container site (max-width:390px){.mast nav .forumLink svg{display:none}}

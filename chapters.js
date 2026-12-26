@@ -60,6 +60,7 @@ const Volumes=(()=>{
    </div></aside>
    <div class="readingMain">
     <div class="readerNav line"><div><button data-type="-1" aria-label="Smaller text">A−</button><button data-type="1" aria-label="Larger text">A+</button></div>
+     ${discussionLink('Discuss')}
      ${pdf(r,true)}
      
     </div>
