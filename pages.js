@@ -42,9 +42,10 @@ const discussionNumbers=Object.freeze({
 });
 function discussionLink(label='GitHub Discussions',style='',key=''){
  const id=discussionNumbers[key];
- const href=id?discussionURL+'/'+id:discussionURL;
+ // General links open the pinned chapter guide. Numbered links go straight to their thread.
+ const href=discussionURL+'/'+(id??24);
  const name=id?(key==='whole'?'Discuss the whole book':'Discuss Chapter '+key):label;
- return `<a class="forumLink ${style}" href="${href}" target="_blank" rel="noopener noreferrer" aria-label="${esc(name)}${id?' on GitHub':''}" title="${esc(name)} · ${discussionNotice}">${label} ${ic('external',15)}</a>`;
+ return `<a class="forumLink ${style}" href="${href}" target="_blank" rel="noopener noreferrer" aria-label="${esc(name)}${id?' on GitHub':''}" title="${id?esc(name):'Find a discussion in book order'} · ${discussionNotice}">${label} ${ic('external',15)}</a>`;
 }
 function chapterDiscussion(code,short=false){
  const subject=code?'Chapter '+esc(code):'the whole book';
