@@ -5,8 +5,8 @@
   "workers_dev": true,
   "preview_urls": false,
   "routes": [
-    { "pattern": "htcadalf.com", "custom_domain": true },
-    { "pattern": "www.htcadalf.com", "custom_domain": true }
+    { "pattern": "htcadalf.com/*", "zone_name": "htcadalf.com" },
+    { "pattern": "www.htcadalf.com/*", "zone_name": "htcadalf.com" }
   ],
   "build": { "command": "node cloudflare/stage.mjs" },
   "assets": {
