@@ -1,0 +1,7 @@
+{
+  "name": "book",
+  "compatibility_date": "2026-06-01",
+  "main": "cloudflare/hold.js",
+  "workers_dev": true,
+  "preview_urls": false
+}
