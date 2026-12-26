@@ -73,7 +73,10 @@ function footer(){return `<footer class="siteFoot"><div class="wrap"><div class=
 const button=(id,label,kind='primary')=>`<a class="btn ${kind}" href="#${id}">${label}</a>`;
 const pdfDownload=(ed=latest,label='Download PDF',cls='outline')=>`<a class="btn ${cls}" href="${ed.file}?v=${ed.digest.slice(0,12)}" download>${ic('down',17)} ${label}</a>`;
 const tag=t=>`<div class="eyebrow">${t}</div>`;
-const chapterList=()=>`<div class="chapterList">${BookFiles.rows.filter(r=>r.part===1&&r.chapter).map(c=>`<a href="#${c.route}"><span>${c.code}</span><b>${esc(c.name)}</b>${ic('arrow',23)}</a>`).join('')}</div>`;
+const chapterItems=part=>BookFiles.rows.filter(r=>r.part===part&&r.route!==`chapter/${part}/0`);
+const chapterList=part=>chapterItems(part).map(c=>
+  `<li><a href="#${c.route}"><span>${esc(c.code)}</span> <b>${esc(c.name)}</b>${ic('arrow',21)}</a></li>`
+).join('');
 const question="How could artificial intelligence help us stay healthy or cure disease? \nHow would that actually work? What equipment would it need?";
 function homeQuestions(){
  const [opening,follow]=question.split('\n');
@@ -137,7 +140,7 @@ How can such fine-grained inputs for an AI be gathered from the body? How could 
     <p id="chapter-entry">Part 1 argues that even advanced therapies offer no general way to restore an aging or diseased body to health. What tools would an AI need to sense and act as precisely as the body’s own control systems?</p>
     ${button('chapter/1/0','Read Part 1 '+ic('arrow'),'textLink')}
   </div>
-  ${chapterList()}
+  <ul class="chapterList" aria-label="Part 1 contents">${chapterList(1)}</ul>
 </section>
 ${Volumes.homeTwo()}
 <section class="invite" aria-labelledby="invitation-title"><div class="wrap split long">

@@ -40,7 +40,7 @@ const Volumes=(()=>{
    ${button('book','Browse all chapters '+ic('arrow',16),'primary')}</section>`;
  }
  // Derive both expanded lists from the same reading order as the sidebar.
- const platformContents=()=>rows.filter(r=>r.part===2&&r.code!=='02.00').map(r=>
+ const platformContents=()=>chapterItems(2).map(r=>
   `<li><a href="#${r.route}"><b>${esc(r.code)}</b> <span>${esc(r.name)}</span></a></li>`
  ).join('');
  function homeTwo(){
@@ -48,7 +48,7 @@ const Volumes=(()=>{
     ${tag('Part 2')}<h2 id="part-two-start">The platform</h2>
     <p id="platform-entry">How could an AI receive reports from cells and send instructions back? Part 2 explores two designs. One uses the circulation. The other uses a living conduit.</p>
     ${button('chapter/2/0','Read Part 2 '+ic('arrow'),'textLink')}</div>
-    <ul class="platformContents" aria-label="Part 2 contents">${platformContents()}</ul></section>`;
+    <ul class="chapterList platformContents" aria-label="Part 2 contents">${chapterList(2)}</ul></section>`;
  }
  function page(r){
   const i=rows.indexOf(r),prev=rows[i-1],next=rows[i+1];

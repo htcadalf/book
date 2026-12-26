@@ -12,7 +12,7 @@ The book explores what a body–computer interface would need to sense, how an A
 
 ## Reading the book
 
-This repository contains the static website for version 0.44. The site includes 21 chapters, four introductions, the solution grading appendix and earlier Part 1 editions.
+This repository contains the static website for version 0.45. The site includes 21 chapters, four introductions, the solution grading appendix and earlier Part 1 editions.
 
 | Collection | Reading files |
 | --- | --- |

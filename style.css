@@ -92,11 +92,19 @@ kbd{border:1px solid #cbd2cf;border-bottom-width:2px;padding:1px 4px;background:
 figcaption{font:15px/1.6 var(--sans);color:var(--muted);margin:14px 0}
 .long #precision a,.long #placement a,.long #applications a,figcaption a,.copy a:not(.btn),.readingMain a.source-citation,.readingMain .prose a{color:#236453;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;text-decoration-color:#8da49a}
 figcaption a{margin-left:10px}
-.chapterList a,.part-contents a{border-top:1px solid var(--line);display:flex;align-items:center;gap:21px;font:clamp(20px,2.05cqw,28px)/1.25 var(--serif);padding:23px 0;letter-spacing:-.018em}
-.chapterList a:last-child,.part-contents{border-bottom:1px solid var(--line)}
-.chapterList b{font-weight:normal}
-.chapterList span,.part-contents span{color:var(--rust);font:500 14px var(--sans);letter-spacing:.04em}
-.chapterList svg{margin-left:auto}
+.part-contents a{border-top:1px solid var(--line);display:flex;align-items:center;gap:21px;font:clamp(20px,2.05cqw,28px)/1.25 var(--serif);padding:23px 0;letter-spacing:-.018em}
+.part-contents{border-bottom:1px solid var(--line)}
+.part-contents span{color:var(--rust);font:500 14px var(--sans);letter-spacing:.04em}
+.chapterList{list-style:none;margin:0;padding:0;min-width:0;border-bottom:1px solid var(--line)}
+.chapterList li{margin:0;padding:0}
+.chapterList a{
+  display:grid;grid-template-columns:54px minmax(0,1fr) auto;align-items:center;gap:clamp(8px,1.1cqw,16px);
+  border-top:1px solid var(--line);padding:clamp(12px,1.15cqw,16px) 0;
+  font:400 clamp(20px,1.86cqw,24px)/1.28 var(--serif);letter-spacing:-.018em
+}
+.chapterList span{color:var(--rust);font:500 14px/1.4 var(--sans);font-variant-numeric:tabular-nums}
+.chapterList b{font:inherit;overflow-wrap:anywhere}
+.chapterList a:is(:hover,:focus-visible) b{text-decoration:underline;text-underline-offset:.2em}
 .invite{background:#e5ebdf;padding:6cqw 0}
 .siteFoot{border-top:1px solid var(--line);padding:48px 0 35px;font-size:14px}
 .siteFoot .brand{margin-right:auto;font-size:19px}
@@ -259,7 +267,7 @@ figcaption strong{display:block;font-size:17px;color:var(--ink);margin-bottom:5p
  .long{padding-block:44px}.long h2{margin-bottom:8px}
  .split>div>p,.copy{font-size:19px}
  .copy .part-contents a{gap:13px}
- .chapterList a,.part-contents a{padding-block:16px;gap:12px}
+ .part-contents a{padding-block:16px;gap:12px}
  .invite{padding:44px 0}.siteFoot{padding-top:28px}.siteFoot .line{justify-content:start}
  .feature{padding:24px}.page{padding-top:36px}
  .archive{margin-top:42px}
