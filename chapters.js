@@ -2,8 +2,8 @@
 // Every chapter is read from its own original HTML file. Only the displayed DOM is adapted.
 const Volumes=(()=>{
  const {rows,sets}=BookFiles;
- const groups=[['one','Part 1','Aging and disease'],['two','Part 2','The platform'],['twoa','Part 2A','The circulation-mediated architecture'],['twob','Part 2B','The living-conduit architecture'],['shared','Part 2','Shared operations']].filter(([id])=>rows.some(r=>r.section===id));
- const titles=['','Aging and disease','The platform'];
+ const groups=[['one','Part 1',partTitles[1]],['two','Part 2',partTitles[2]],['twoa','Part 2A','The circulation-mediated architecture'],['twob','Part 2B','The living-conduit architecture'],['shared','Part 2','Shared operations']].filter(([id])=>rows.some(r=>r.section===id));
+ const titles=partTitles;
  const byRoute=new Map(rows.map(r=>[r.route,r])),byFile=new Map(rows.map(r=>[r.file+'.html',r]));
  const group=id=>rows.filter(r=>r.section===id);
  const label=r=>r.chapter?r.code+' · '+r.name:r.name==='Opening page'?'Part '+r.part+' opening page':r.name;
@@ -45,7 +45,7 @@ const Volumes=(()=>{
  ).join('');
  function homeTwo(){
   return `<section class="wrap split long ruled argument readingGuide" aria-labelledby="part-two-start"><div>
-    ${tag('Part 2')}<h2 id="part-two-start">The platform</h2>
+    ${tag('Part 2')}<h2 id="part-two-start">${titles[2].replace('body-computer','<span>body-computer</span>')}</h2>
     <p id="platform-entry">How could an AI receive reports from cells and send instructions back? Part 2 explores two designs. One uses the circulation. The other uses a living conduit.</p>
     ${button('chapter/2/0','Read Part 2 '+ic('arrow'),'textLink')}</div>
     <ul class="chapterList platformContents" aria-label="Part 2 contents">${chapterList(2)}</ul></section>`;

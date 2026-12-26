@@ -297,3 +297,23 @@
 @container site (max-width:695px){
  .repairHome .contextPlate{margin-bottom:8px}
 }
+
+/* A section heading at the transition from the introduction to the book. */
+.repairHome .chaptersPublished{
+  display:flex;align-items:center;justify-content:center;
+  gap:clamp(12px,1.55cqw,24px);margin-block:-.56em;
+  text-align:center;color:var(--ink);
+  font:400 clamp(18px,1.65cqw,23px)/1.24 var(--serif);letter-spacing:-.012em
+}
+.repairHome .chaptersPublished::before,.repairHome .chaptersPublished::after{
+  content:"";flex:1 1 0;min-width:12px;height:1px;background:var(--line)
+}
+
+/* The two part headings share a scale and wrap as a pair. */
+.repairHome .readingGuide>div{container-type:inline-size}
+.repairHome .readingGuide h2 span{white-space:nowrap}
+.repairHome .readingGuide h2{
+  font-size:clamp(25px,9.15cqw,40px);
+  line-height:1.09;
+  text-wrap:balance;
+}

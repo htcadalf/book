@@ -22,7 +22,14 @@ function afterPage(){
     focus.tabIndex = -1;
     focus.focus({preventScroll:true});
   }
-  scrollTo({left:0, top:destination || 0, behavior:'instant'});
+  const section = category==='home' && (anchor==='published' || anchor==='part2')
+    ? document.getElementById(anchor==='published' ? 'published-title' : 'part-two-start') : null;
+  if(section && !destination){
+    const above = anchor==='published' ? Math.min(76, innerHeight*.06) : Math.min(205, innerHeight*.25);
+    scrollTo({left:0, top:section.getBoundingClientRect().top + scrollY - above, behavior:'instant'});
+  }else{
+    scrollTo({left:0, top:destination || 0, behavior:'instant'});
+  }
 }
 
 document.addEventListener('keydown', event=>{

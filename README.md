@@ -10,14 +10,14 @@ The book explores what a body–computer interface would need to sense, how an A
 
 [Read the book at htcadalf.com](https://htcadalf.com/) · [Contents](https://htcadalf.com/#book) · [Editions](https://htcadalf.com/#editions)
 
-## Reading the book
+## Chapters published to date
 
-This repository contains the static website for version 0.45. The site includes 21 chapters, four introductions, the solution grading appendix and earlier Part 1 editions.
+This repository contains the static website for version 0.46. The site includes 21 chapters, four introductions, the solution grading appendix and earlier Part 1 editions.
 
 | Collection | Reading files |
 | --- | --- |
-| Part 1 · Aging and disease · v1.4 | [Chapters and opening page](editions/chapters/part1/) |
-| Part 2 · The platform · v1.4 | [Chapters and introductions](editions/chapters/part2/) |
+| Part 1 · The problem of biological maintenance · v1.4 | [Chapters and opening page](editions/chapters/part1/) |
+| Part 2 · Engineering a body-computer interface · v1.4 | [Chapters and introductions](editions/chapters/part2/) |
 | Solution grading · v1.0 | [Appendix PDF](editions/solution-grading/v1.0/index.pdf) |
 
 To read the interactive edition locally, run this command from the repository root with Python 3 installed.

@@ -331,3 +331,16 @@
  .readerNav .forumLink svg{display:none}
 }
 @container site (max-width:760px){.readerNav .threadSubject{display:none}}
+
+/* Keep the longer part names aligned on the reading strip. */
+.repairHome .editionStrip .line{gap:clamp(18px,2.3cqw,38px)}
+.repairHome .editionStrip .line a{display:block;font-size:clamp(17px,1.62cqw,22px);text-wrap:balance}
+@container site (max-width:1000px){
+  .repairHome .editionStrip .line{display:grid;grid-template-columns:1fr 1fr;gap:10px 28px;padding-block:18px}
+  .repairHome .editionStrip .eyebrow{grid-column:1/-1}
+  .repairHome .editionStrip .line span:nth-child(3){display:none}
+}
+@container site (max-width:760px){
+  .repairHome .editionStrip .line{grid-template-columns:1fr;gap:6px}
+  .repairHome .editionStrip .line a{font-size:18px;line-height:1.3}
+}

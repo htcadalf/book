@@ -21,7 +21,7 @@ function editions(){
  const first=Archive.items.reduce((d,v)=>v.date<d?v.date:d,Archive.prepared);
  return `<main class="wrap page editionsPage"><div class="pageLead">${tag('Parts 1 and 2')}<h1>Editions</h1>
  <p class="big">The book appears one part or chapter at a time. When an installment changes, both versions stay here so you can compare them.</p></div>
- ${Volumes.edition()}<div class="feature split"><div>${tag('Earlier combined Part 1 &nbsp; · &nbsp; v'+latest.version)}<h2>Aging and disease</h2><p>Five chapters · ${latest.pages} pages · ${latest.date}</p></div>
+ ${Volumes.edition()}<div class="feature split"><div>${tag('Earlier combined Part 1 &nbsp; · &nbsp; v'+latest.version)}<h2>${partTitles[1]}</h2><p>Five chapters · ${latest.pages} pages · ${latest.date}</p></div>
  <div class="actions">${button('combined','Read HTML '+ic('arrow'))}${button('pdf/1','Print layout','outline')}${pdfDownload(latest,'PDF with notes')}</div></div>
  <div class="editionInfo"><p>In this earlier edition, hover over a citation or tap its note. In the downloaded PDF, open a margin comment to read the justification. Hover support varies by PDF reader.</p>
  <details><summary>PDF record &nbsp; · &nbsp; Edition date</summary><p>This reading copy adds source notes to v${latest.version}. The date on the title page comes from the original edition record. This PDF has no independent timestamp.</p><p>${latest.annotations} source notes · ${latest.dois} DOI links · ${latest.size} MB</p><p>The SHA-256 checksum identifies this copy.</p><code>${latest.digest}</code></details></div>

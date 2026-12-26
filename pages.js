@@ -73,6 +73,7 @@ function footer(){return `<footer class="siteFoot"><div class="wrap"><div class=
 const button=(id,label,kind='primary')=>`<a class="btn ${kind}" href="#${id}">${label}</a>`;
 const pdfDownload=(ed=latest,label='Download PDF',cls='outline')=>`<a class="btn ${cls}" href="${ed.file}?v=${ed.digest.slice(0,12)}" download>${ic('down',17)} ${label}</a>`;
 const tag=t=>`<div class="eyebrow">${t}</div>`;
+const partTitles=["", "The problem of biological maintenance", "Engineering a body-computer interface"];
 const chapterItems=part=>BookFiles.rows.filter(r=>r.part===part&&r.route!==`chapter/${part}/0`);
 const chapterList=part=>chapterItems(part).map(c=>
   `<li><a href="#${c.route}"><span>${esc(c.code)}</span> <b>${esc(c.name)}</b>${ic('arrow',21)}</a></li>`
@@ -103,7 +104,7 @@ function home(){return `<main class="repairHome">
     </div>
   </figure>
 </section>
-<section class="editionStrip"><div class="wrap line"><span class="eyebrow">Read online</span><a href="#chapter/1/0">Part 1 <i>·</i> Aging and disease</a><span aria-hidden="true"></span><a href="#chapter/2/0">Part 2 <i>·</i> The platform</a></div></section>
+<section class="editionStrip"><div class="wrap line"><span class="eyebrow">Read online</span><a href="#chapter/1/0">Part 1 <i>·</i> ${partTitles[1]}</a><span aria-hidden="true"></span><a href="#chapter/2/0">Part 2 <i>·</i> ${partTitles[2]}</a></div></section>
 <section class="wrap split long argument" aria-labelledby="io-question">
   <div><h2 id="io-question">A body–computer interface (BoCI)</h2></div>
   <div id="placement">
@@ -133,10 +134,11 @@ How can such fine-grained inputs for an AI be gathered from the body? How could 
     <p id="aging-action">Different drugs and different drug combinations can enable finer targeting, but for comprehensive repair and maintenance pharmacological targeting is inadequate, and much less precise than endogenous maintenance when it is working optimally.</p>
   </div>
 </section>
-<section class="wrap split long ruled argument readingGuide" aria-labelledby="part-one-start">
+<h2 class="wrap chaptersPublished" id="published-title">Chapters published to date</h2>
+<section class="wrap split long argument readingGuide" aria-labelledby="part-one-start">
   <div>
     ${tag('Part 1')}
-    <h2 id="part-one-start">Aging and disease</h2>
+    <h2 id="part-one-start">${partTitles[1]}</h2>
     <p id="chapter-entry">Part 1 argues that even advanced therapies offer no general way to restore an aging or diseased body to health. What tools would an AI need to sense and act as precisely as the body’s own control systems?</p>
     ${button('chapter/1/0','Read Part 1 '+ic('arrow'),'textLink')}
   </div>
@@ -151,7 +153,7 @@ ${Volumes.homeTwo()}
   </div>
 </div></section></main>`}
 function combined(){return `<main class="wrap page split book">
- <aside><div class="stay">${tag('Part 1 archive')}<h2>Aging and disease</h2><p>Part 1 &nbsp; · &nbsp; v${latest.version} &nbsp; · &nbsp; ${latest.pages} pages</p>
+ <aside><div class="stay">${tag('Part 1 archive')}<h2>${partTitles[1]}</h2><p>Part 1 &nbsp; · &nbsp; v${latest.version} &nbsp; · &nbsp; ${latest.pages} pages</p>
  <div class="actions">${button('read/1','Start reading '+ic('arrow'))}${button('pdf/1','Print layout','outline')}</div>
  ${pdfDownload(latest,'PDF with source notes · '+latest.size+' MB','textLink')}<div class="bookExtras">${chapterDiscussion()}<a href="#ai">Writing with AI ${ic('arrow',15)}</a><a href="#history/1">Chapter history ${ic('arrow',15)}</a><a href="#grades">Solution grading · Part 2 ${ic('arrow',15)}</a></div></div></aside>
  <div><article class="copy">${lib.front}</article>${button('book','Current chapter files '+ic('arrow'),'textLink')}</div></main>`}
