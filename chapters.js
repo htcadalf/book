@@ -2,7 +2,7 @@
 // Every chapter is read from its own original HTML file. Only the displayed DOM is adapted.
 const Volumes=(()=>{
  const {rows,sets}=BookFiles;
- const groups=[['one','Part 1','Aging and disease'],['two','Part 2','The platform'],['twoa','Part 2A','The circulation-mediated architecture'],['twob','Part 2B','The living-conduit architecture'],['shared','Part 2','Shared operations']];
+ const groups=[['one','Part 1','Aging and disease'],['two','Part 2','The platform'],['twoa','Part 2A','The circulation-mediated architecture'],['twob','Part 2B','The living-conduit architecture'],['shared','Part 2','Shared operations']].filter(([id])=>rows.some(r=>r.section===id));
  const titles=['','Aging and disease','The platform'];
  const byRoute=new Map(rows.map(r=>[r.route,r])),byFile=new Map(rows.map(r=>[r.file+'.html',r]));
  const group=id=>rows.filter(r=>r.section===id);
@@ -18,7 +18,7 @@ const Volumes=(()=>{
  function catalogue(){
   return `<main class="wrap page bookShelf"><aside><div class="stay">
    ${tag('The book')}<h1>Contents</h1>
-   <p class="volumeCount">22 chapters · 4 introductions · 1 appendix</p>
+   <p class="volumeCount">${rows.filter(r=>r.chapter).length} chapters · 4 introductions · 1 appendix</p>
    <nav class="jumpParts" aria-label="Jump to a part">${groups.map(([k,n,t])=>`<button data-to="group-${k}">${k==='shared'?t:n} ${ic('arrow',14)}</button>`).join('')}<a href="#grades">Solution grading ${ic('arrow',14)}</a></nav>
    <a class="otherEditions" href="#editions">Editions and history ${ic('arrow',15)}</a>
   </div></aside>
@@ -34,7 +34,7 @@ const Volumes=(()=>{
   return `<section class="currentSets"><h2>Chapter editions</h2>
    <p>Read each chapter online or download its PDF. Each PDF carries a DigiCert timestamp and records the fingerprint of the corresponding HTML file.</p>
    <div class="releasePair">${sets.map(set=>`<article>${tag('Part '+set.part+' · '+set.version)}<h3>${titles[set.part]}</h3>
-   <p>${set.part===1?'5 chapters · 1 opening page':'17 chapters · 3 introductions'}<br>${set.pages} PDF pages · ${date(latest(rows.filter(r=>r.part===set.part)))} UTC</p>
+   <p>${set.part===1?'5 chapters · 1 opening page':rows.filter(r=>r.part===set.part&&r.chapter).length+' chapters · 3 introductions'}<br>${set.pages} PDF pages · ${date(latest(rows.filter(r=>r.part===set.part)))} UTC</p>
    <a href="#chapter/${set.part}/0" class="enterBook">Read Part ${set.part} ${ic('arrow',16)}</a></article>`).join('')}</div>
    ${GradeReader.listing()}
    ${button('book','Browse all chapters '+ic('arrow',16),'primary')}</section>`;
@@ -83,6 +83,19 @@ const Volumes=(()=>{
    const tpl=document.createElement('template');
    tpl.innerHTML=text.slice(start+opening.length,end);
    const body=tpl.content;
+   // The original files stay paired with their timestamped PDFs. Omit references
+   // to the withheld chapter from the online introductions while it is absent.
+   if(!byRoute.has('chapter/2/2')){
+    if(r.code==='02.00'){
+     const intro=body.querySelector('[id="02-00-b00003"]');
+     if(intro)intro.textContent=intro.textContent.replace(/, and Basic Maintenance Operations brings them together[^.]*\.$/,'.');
+    }
+    if(r.code==='02b.00'){
+     body.querySelector('[id="02b-00-b00024"]')?.remove();
+     const overview=body.querySelector('[id="02b-00-b00026"]');
+     if(overview)overview.textContent=overview.textContent.replace(/ The shared operations chapter gives [^.]*\.$/,'');
+    }
+   }
    if(body.querySelector('script,iframe,object,embed,style,link,form'))throw Error();
    for(const a of body.querySelectorAll('a[href]')){
     const href=a.getAttribute('href'),file=byFile.get(href.split('#')[0].replaceAll('%20',' '));

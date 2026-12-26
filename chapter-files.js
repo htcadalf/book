@@ -391,22 +391,6 @@ const BookFiles={
    "topic": 22,
    "pdfKey": "c40a113263b028bc",
    "noteKey": "f819a684876d78e4"
-  },
-  {
-   "part": 2,
-   "section": "shared",
-   "code": "02.02",
-   "name": "Basic Maintenance Operations",
-   "chapter": true,
-   "route": "chapter/2/2",
-   "pages": 14,
-   "version": "v1.29",
-   "time": "2026-12-25T22:21:21Z",
-   "file": "Part_2_02c.02_Superclean_v1.0",
-   "path": "editions/chapters/part2/02.02",
-   "topic": 23,
-   "pdfKey": "482b73d732f93800",
-   "noteKey": "fefe4acfcd43ed7d"
   }
  ],
  "sets": [
@@ -418,7 +402,7 @@ const BookFiles={
   {
    "part": 2,
    "version": "v1.4",
-   "pages": 301
+   "pages": 287
   }
  ],
  "appendices": [

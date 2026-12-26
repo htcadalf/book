@@ -38,7 +38,7 @@ const discussionNumbers=Object.freeze({
  "01.05":6, "02.01":7, "02a.01":8, "02a.02":9, "02a.03":10,
  "02a.04":11, "02a.05":12, "02b.01":13, "02b.02":14, "02b.03":15,
  "02b.04":16, "02b.05":17, "02b.06":18, "02b.07":19, "02b.08":20,
- "02b.09":21, "02b.10":22, "02.02":23,
+ "02b.09":21, "02b.10":22,
 });
 function discussionLink(label='GitHub Discussions',style='',key=''){
  const id=discussionNumbers[key];
@@ -231,6 +231,7 @@ async function render(){
  const token=++latestRender;
  NotesUI.hide();
  let id=location.hash.slice(1).split('~')[0]||'home';
+ if(id==='chapter/2/2'&&!Volumes.byRoute.has(id)){id='book';history.replaceState(null,'','#book')}
  let [v,p,k]=id.split('/'), i=+p,j=+k;
  if(v==='draft'&&recordMap.has(i)){
   const record=recordMap.get(i),prior=recordMap.get(record.previous);
