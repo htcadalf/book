@@ -104,10 +104,10 @@ const BookFiles={
    "route": "chapter/2/0",
    "pages": 1,
    "version": "v1.31",
-   "time": "2026-12-25T22:21:02Z",
-   "file": "Part_2_02.00_Introduction_Superclean_v1.0",
+   "time": "2026-12-26T04:41:20Z",
+   "file": "Part_2_02.00_Introduction_Superclean_v1.1",
    "path": "editions/chapters/part2/02.00",
-   "pdfKey": "c7023c1e983a864d"
+   "pdfKey": "e1337e6f6d6c1529"
   },
   {
    "part": 2,
@@ -227,10 +227,10 @@ const BookFiles={
    "route": "chapter/2/200",
    "pages": 3,
    "version": "v3.27",
-   "time": "2026-12-25T22:21:08Z",
-   "file": "Part_2_02b.00_Introduction_Superclean_v1.0",
+   "time": "2026-12-26T04:41:23Z",
+   "file": "Part_2_02b.00_Introduction_Superclean_v1.1",
    "path": "editions/chapters/part2/02b.00",
-   "pdfKey": "b1b8f4352b993c29"
+   "pdfKey": "169a6a5a703d9ebc"
   },
   {
    "part": 2,

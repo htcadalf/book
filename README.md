@@ -8,9 +8,11 @@ How could artificial intelligence help us stay healthy or cure disease? How woul
 
 The book explores what a body–computer interface would need to sense, how an AI could decide what to do, and how to carry out that decision in the right place. It appears in installments. Readers with relevant expertise are invited to challenge the reasoning, identify missing evidence, or suggest better tests.
 
+[Read the book at htcadalf.com](https://htcadalf.com/) · [Contents](https://htcadalf.com/#book) · [Editions](https://htcadalf.com/#editions)
+
 ## Reading the book
 
-This repository contains the static website for version 0.43. The site includes 21 chapters, four introductions, the solution grading appendix and earlier Part 1 editions.
+This repository contains the static website for version 0.44. The site includes 21 chapters, four introductions, the solution grading appendix and earlier Part 1 editions.
 
 | Collection | Reading files |
 | --- | --- |
@@ -26,7 +28,7 @@ python -m http.server 8000 --bind 127.0.0.1
 
 Open [the website](http://127.0.0.1:8000/) or go straight to [the contents](http://127.0.0.1:8000/#book). Select a title to read it online. Hover over a citation or tap its information icon to see the supporting passage where available.
 
-The PDF buttons in the reader supply the filenames used by the chapter and appendix links. Save related PDFs together in one folder. Cross-document links require a compatible PDF reader. The Web links in the PDFs point to the planned site at htcadalf.com.
+The PDF buttons in the reader supply the filenames used by the chapter and appendix links. Save related PDFs together in one folder. Cross-document links require a compatible PDF reader. The Web links in the PDFs point to [htcadalf.com](https://htcadalf.com/).
 
 ## Editions and verification
 
@@ -34,7 +36,7 @@ Each current chapter, introduction and appendix PDF carries a DigiCert document 
 
 ## Discuss the book
 
-[Find a chapter discussion](https://github.com/htcadalf/book/discussions/24) or [discuss the whole book](https://github.com/htcadalf/book/discussions/1). Each chapter in the [online reader](https://book.htcadalf.workers.dev/#book) links directly to its thread.
+[Find a chapter discussion](https://github.com/htcadalf/book/discussions/24) or [discuss the whole book](https://github.com/htcadalf/book/discussions/1). Each chapter in the [online reader](https://htcadalf.com/#book) links directly to its thread.
 
 ## Corrections and permissions
 

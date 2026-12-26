@@ -83,19 +83,6 @@ const Volumes=(()=>{
    const tpl=document.createElement('template');
    tpl.innerHTML=text.slice(start+opening.length,end);
    const body=tpl.content;
-   // The original files stay paired with their timestamped PDFs. Omit references
-   // to the withheld chapter from the online introductions while it is absent.
-   if(!byRoute.has('chapter/2/2')){
-    if(r.code==='02.00'){
-     const intro=body.querySelector('[id="02-00-b00003"]');
-     if(intro)intro.textContent=intro.textContent.replace(/, and Basic Maintenance Operations brings them together[^.]*\.$/,'.');
-    }
-    if(r.code==='02b.00'){
-     body.querySelector('[id="02b-00-b00024"]')?.remove();
-     const overview=body.querySelector('[id="02b-00-b00026"]');
-     if(overview)overview.textContent=overview.textContent.replace(/ The shared operations chapter gives [^.]*\.$/,'');
-    }
-   }
    if(body.querySelector('script,iframe,object,embed,style,link,form'))throw Error();
    for(const a of body.querySelectorAll('a[href]')){
     const href=a.getAttribute('href'),file=byFile.get(href.split('#')[0].replaceAll('%20',' '));

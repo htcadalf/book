@@ -31,7 +31,7 @@ const logo=`<a class="brand" href="#home" aria-label="Home">${emblem}Home</a>`;
 let route='',pageName='',category='',part='',trail='',readingSize=19,zoomLevel=0;
 const nav=(id,label,selected)=>`<a href="#${id}" ${selected?'aria-current="page"':''}>${label}</a>`;
 const discussionURL='https://github.com/htcadalf/book/discussions';
-const discussionNotice='While the book repository is private, sign in to GitHub with an account that has access to it.';
+const discussionNotice='Anyone can read the discussions. Sign in to GitHub to join in.';
 // Stable GitHub thread numbers, keyed by chapter code independently of reading order or edition.
 const discussionNumbers=Object.freeze({
  "whole":1, "01.01":2, "01.02":3, "01.03":4, "01.04":5,
