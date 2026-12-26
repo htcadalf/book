@@ -4,6 +4,10 @@
   "main": "cloudflare/reader.js",
   "workers_dev": true,
   "preview_urls": false,
+  "routes": [
+    { "pattern": "htcadalf.com", "custom_domain": true },
+    { "pattern": "www.htcadalf.com", "custom_domain": true }
+  ],
   "build": { "command": "node cloudflare/stage.mjs" },
   "assets": {
     "directory": "./_production",
