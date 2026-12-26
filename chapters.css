@@ -322,3 +322,12 @@
 .readerNav .forumLink:hover,.siteFoot .forumLink:hover{text-decoration:underline;text-underline-offset:3px}
 .discussionNotice{display:block;margin:1em 0;font:400 15px/1.5 var(--sans);color:var(--muted);max-width:65ch;text-wrap:pretty}
 @container site (max-width:390px){.mast nav .forumLink svg{display:none}}
+.readerNav:has(.forumLink){flex-wrap:wrap;gap:9px 16px}
+.readerNav .forumLink,.leafEnd .forumLink,.chapterEnd .forumLink,.assessments .forumLink,.versionIntro .forumLink,.versionTools .forumLink,.actions.center .forumLink,.shelfAfter .forumLink{display:inline-flex;align-items:center;gap:5px;font:600 14px/1.45 var(--sans);color:var(--green)}
+.forumLink:hover{text-decoration:underline;text-underline-offset:3px}
+@container site (max-width:510px){
+ .readerNav:has(.forumLink){column-gap:9px}
+ .readerNav .forumLink{font-size:12px;gap:3px}
+ .readerNav .forumLink svg{display:none}
+}
+@container site (max-width:760px){.readerNav .threadSubject{display:none}}

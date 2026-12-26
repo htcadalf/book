@@ -27,7 +27,7 @@ const Volumes=(()=>{
    ${groups.map(heading).join('')}
    <section class="volumeGroup appendixListing"><div class="groupHeading">${tag('Appendix')}</div>${GradeReader.listing()}</section>
    <div class="shelfAfter"><h2>Next installments</h2><p>Part 3 explores applications. Part 4 considers the experiments that could test the proposals.</p>
-   <div class="actions">${button('ai','Writing with AI','textLink')}</div></div>
+   <div class="actions">${chapterDiscussion()}${button('ai','Writing with AI','textLink')}</div></div>
   </div></main>`;
  }
  function edition(){
@@ -60,7 +60,7 @@ const Volumes=(()=>{
    </div></aside>
    <div class="readingMain">
     <div class="readerNav line"><div><button data-type="-1" aria-label="Smaller text">A−</button><button data-type="1" aria-label="Larger text">A+</button></div>
-     ${discussionLink('Discuss')}
+     ${chapterDiscussion(r.chapter?r.code:null,true)}
      ${pdf(r,true)}
      
     </div>
@@ -68,7 +68,7 @@ const Volumes=(()=>{
     <div class="chapterText" id="reader" style="--reading:${readingSize}px">${r.code==='02.00'?`<template id="platformIndex">${platformContents()}</template>`:''}</div>
     <nav class="leafTurn" aria-label="Reading order">${prev?`<a href="#${prev.route}">${ic('back')}<span><small>Previous · ${prev.code}</small>${esc(prev.name)}</span></a>`:'<a href="#book">All chapters</a>'}
     ${next?`<a href="#${next.route}"><span><small>Next · ${next.code}</small>${esc(next.name)}</span>${ic('arrow')}</a>`:'<a href="#grades">Solution grading appendix →</a>'}</nav>
-    <div class="leafEnd"><a href="#book">All chapters</a>${r.part===1?`<a href="#history/${Number(r.code.slice(-2))}">Earlier drafts</a>`:next?'<a href="#grades">Solution grading appendix</a>':''}</div>
+    <div class="leafEnd"><a href="#book">All chapters</a>${chapterDiscussion(r.chapter?r.code:null)}${r.part===1?`<a href="#history/${Number(r.code.slice(-2))}">Earlier drafts</a>`:next?'<a href="#grades">Solution grading appendix</a>':''}</div>
    </div></main>`;
  }
  const routes=Object.fromEntries(rows.map(r=>[r.route,[label(r),()=>page(r)]]));

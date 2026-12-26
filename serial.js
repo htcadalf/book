@@ -38,7 +38,7 @@ function historyPage(n){
  return `<main class="wrap page historyPage">${button('editions',ic('back',16)+' Editions','textLink')}
  <div class="pageLead">${tag('Part 1 &nbsp; / &nbsp; Chapter history')}<h1>Chapter history</h1><p class="big">${Archive.items.length} versions of the introduction and five chapters. Follow a chapter back to its earliest surviving text.</p></div>
  <nav aria-label="Chapter history" class="chapterTabs">${[0,1,2,3,4,5].map(i=>nav(historyLink(i),i?'Chapter '+i:'Introduction',n===i)).join('')}</nav>
- <div class="versionIntro"><div><h2>${esc(label)}</h2><p>${rows.length} versions &nbsp; · &nbsp; ${historyDate(start.date)} – ${historyDate(last.date)}</p></div>${button(draftLink(start),'Read earliest version '+ic('arrow',15),'outline')}</div>
+ <div class="versionIntro"><div><h2>${esc(label)}</h2><p>${rows.length} versions &nbsp; · &nbsp; ${historyDate(start.date)} – ${historyDate(last.date)}</p>${chapterDiscussion(n?'01.'+num(n):null)}</div>${button(draftLink(start),'Read earliest version '+ic('arrow',15),'outline')}</div>
  <details class="provenance"><summary>Where these dates and texts come from</summary><p>These reading copies draw on saved drafts and five early compilations. Each date comes from a draft record, the compilation, or the file’s modification date. File dates sometimes put version numbers out of order. None of these dates establishes publication or priority.</p><p>These text editions omit illustrations, editorial exchanges and the internal change logs. Some source links have been updated. Early drafts may contain citation errors. The summaries compare consecutive reading copies in date order. Identical copies under the same version label are grouped. A later chapter draft can postdate the latest Part 1 PDF.</p></details>
  <div class="historyFilters"><label>Find a version <input type="search" id="versionQuery" placeholder="Number, date or section"></label><label><input id="textOnly" type="checkbox"> Only changes to the text</label><output id="resultTotal">${rows.length} versions</output></div>
  <section class="versionList" aria-label="Versions, newest first">${rows.reverse().map(a=>`<a class="versionRow" data-id="${a.id}" href="#${draftLink(a)}"><span class="versionDate">${dateSource(a)}</span><b>${esc(a.version)}</b><span>${esc(a.change)}</span>${ic('arrow',19)}</a>`).join('')}</section>
@@ -88,7 +88,7 @@ function historicalReading(a){
  return `<main class="narrow page copy reconstructed">${button(historyLink(ch),ic('back',15)+' Chapter history','textLink')}
  <header>${tag(archiveLabel(ch)+' &nbsp; / &nbsp; '+esc(a.version))}<h1>${esc(a.title)}</h1><p class="versionCredit">${esc(a.basis)} &nbsp; · &nbsp; ${historyDate(a.date)} &nbsp; / &nbsp; Reconstructed text</p>
  <p>${esc(a.change)}</p>
- <div class="versionTools">${button(ch?'read/'+ch:'combined','Read Part 1 v1.7','textLink')}</div>
+ <div class="versionTools">${button(ch?'read/'+ch:'combined','Read Part 1 v1.7','textLink')}${chapterDiscussion(ch?'01.'+num(ch):null)}</div>
  <p class="fine">This reading copy omits illustrations and editorial notes. Some source links have been updated. This copy was prepared on ${historyDate(Archive.prepared)} and has no timestamp.</p>
  ${neighbors}${doc?versionCompare(a):''}</header>
  <article id="historicalText">${doc?doc.innerHTML:'<p>Couldn’t open this reading copy. Reload the page to try again.</p>'}</article>${neighbors}</main>`;

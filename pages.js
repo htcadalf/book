@@ -32,8 +32,24 @@ let route='',pageName='',category='',part='',trail='',readingSize=19,zoomLevel=0
 const nav=(id,label,selected)=>`<a href="#${id}" ${selected?'aria-current="page"':''}>${label}</a>`;
 const discussionURL='https://github.com/htcadalf/book/discussions';
 const discussionNotice='While the book repository is private, sign in to GitHub with an account that has access to it.';
-function discussionLink(label='GitHub Discussions',style=''){
- return `<a class="forumLink ${style}" href="${discussionURL}" target="_blank" rel="noopener noreferrer" title="${discussionNotice}">${label} ${ic('external',15)}</a>`;
+// Stable GitHub thread numbers, keyed by chapter code independently of reading order or edition.
+const discussionNumbers=Object.freeze({
+ "whole":1, "01.01":2, "01.02":3, "01.03":4, "01.04":5,
+ "01.05":6, "02.01":7, "02a.01":8, "02a.02":9, "02a.03":10,
+ "02a.04":11, "02a.05":12, "02b.01":13, "02b.02":14, "02b.03":15,
+ "02b.04":16, "02b.05":17, "02b.06":18, "02b.07":19, "02b.08":20,
+ "02b.09":21, "02b.10":22, "02.02":23,
+});
+function discussionLink(label='GitHub Discussions',style='',key=''){
+ const id=discussionNumbers[key];
+ const href=id?discussionURL+'/'+id:discussionURL;
+ const name=id?(key==='whole'?'Discuss the whole book':'Discuss Chapter '+key):label;
+ return `<a class="forumLink ${style}" href="${href}" target="_blank" rel="noopener noreferrer" aria-label="${esc(name)}${id?' on GitHub':''}" title="${esc(name)} · ${discussionNotice}">${label} ${ic('external',15)}</a>`;
+}
+function chapterDiscussion(code,short=false){
+ const subject=code?'Chapter '+esc(code):'the whole book';
+ const label=short?'Discuss<span class="threadSubject">'+subject+'</span>':'Discuss '+subject;
+ return discussionLink(label,'',code||'whole');
 }
 function discussionOptions(){
  return `<div class="actions">${discussionLink('GitHub Discussions','btn primary')}<a class="btn outline" href="mailto:${authorEmail}">Email the author</a></div>
@@ -133,7 +149,7 @@ ${Volumes.homeTwo()}
 function combined(){return `<main class="wrap page split book">
  <aside><div class="stay">${tag('Part 1 archive')}<h2>Aging and disease</h2><p>Part 1 &nbsp; · &nbsp; v${latest.version} &nbsp; · &nbsp; ${latest.pages} pages</p>
  <div class="actions">${button('read/1','Start reading '+ic('arrow'))}${button('pdf/1','Print layout','outline')}</div>
- ${pdfDownload(latest,'PDF with source notes · '+latest.size+' MB','textLink')}<div class="bookExtras"><a href="#ai">Writing with AI ${ic('arrow',15)}</a><a href="#history/1">Chapter history ${ic('arrow',15)}</a><a href="#grades">Solution grading · Part 2 ${ic('arrow',15)}</a></div></div></aside>
+ ${pdfDownload(latest,'PDF with source notes · '+latest.size+' MB','textLink')}<div class="bookExtras">${chapterDiscussion()}<a href="#ai">Writing with AI ${ic('arrow',15)}</a><a href="#history/1">Chapter history ${ic('arrow',15)}</a><a href="#grades">Solution grading · Part 2 ${ic('arrow',15)}</a></div></div></aside>
  <div><article class="copy">${lib.front}</article>${button('book','Current chapter files '+ic('arrow'),'textLink')}</div></main>`}
 function reader(i){
  const r=chapters[i-1];
@@ -143,12 +159,12 @@ function reader(i){
  <details class="sectionNav" open><summary>In this chapter</summary>${r.headings.map(([id,title])=>`<button data-to="${id}">${esc(title)}</button>`).join('')}</details>
  </div></aside>
  <div class="readingMain"><div class="readerNav line"><div><button data-type="-1" aria-label="Smaller text">A−</button><button data-type="1" aria-label="Larger text">A+</button></div>
- <a href="#pdf/${r.page}">${ic('file',16)} Print layout</a></div>
+ <a href="#pdf/${r.page}">${ic('file',16)} Print layout</a>${chapterDiscussion('01.'+num(i),true)}</div>
  <header>${tag('Part 1 &nbsp; / &nbsp; Chapter '+num(i)+' &nbsp; · &nbsp; v'+latest.version+' &nbsp; · &nbsp; '+latest.date)}<h1>${r.title}</h1></header>
  <div class="readerTools">${noteHelp()}<a href="#history/${i}">Chapter history ${ic('arrow',14)}</a></div>
  <article id="reader" style="--reading:${readingSize}px">${r.html}</article>
  ${i===5?button('grades','Solution grading · Part 2 '+ic('arrow',16),'textLink'):''}
- <div class="chapterEnd actions">${button(i===1?'combined':'read/'+(i-1),ic('back')+(i===1?' Contents':' Previous'),'outline')}${button(i===5?'combined':'read/'+(i+1),(i===5?'Contents ':'Next chapter ')+ic('arrow'))}</div>
+ <div class="chapterEnd actions">${button(i===1?'combined':'read/'+(i-1),ic('back')+(i===1?' Contents':' Previous'),'outline')}${chapterDiscussion('01.'+num(i))}${button(i===5?'combined':'read/'+(i+1),(i===5?'Contents ':'Next chapter ')+ic('arrow'))}</div>
  </div></main>`
 }
 function sheet(i){
@@ -160,7 +176,7 @@ function sheet(i){
  <select aria-label="Jump to chapter" id="jump"><option value="1">Part 1</option>${chapters.map((c,j)=>`<option value="${c.page}" ${ch===j+1?'selected':''}>Ch. ${j+1} · ${c.title}</option>`).join('')}</select>
  <button data-zoom>${ic('expand',16)} ${zoomLevel?'Fit':'Enlarge'}</button>${pdfDownload(latest,'PDF','textLink')}</div>
  <div class="paper ${zoomLevel?'large':''}"><img src="proof/p-${num(i)}.jpg${i===1?'?v='+latest.digest.slice(0,12):''}" alt="Part 1 v${latest.version} · ${latest.date} · PDF page ${i}">${printEvidence(i)}</div>
- <div class="actions center">${i!==1?button('pdf/'+(i-1),ic('back')+' Previous','outline'):''}${i<latest.pages?button('pdf/'+(i+1),'Next page '+ic('arrow')):button('editions','Back to editions')}</div></main>`;
+ <div class="actions center">${i!==1?button('pdf/'+(i-1),ic('back')+' Previous','outline'):''}${chapterDiscussion(ch?'01.'+num(ch):null)}${i<latest.pages?button('pdf/'+(i+1),'Next page '+ic('arrow')):button('editions','Back to editions')}</div></main>`;
 }
 function platePage(i,j){
  const tmp=document.createElement('div');
@@ -169,7 +185,7 @@ function platePage(i,j){
  const im=$$('img',tmp)[j-1];if(!im)return home();
  const caption=im.closest('figure')?.querySelector('figcaption')?.innerHTML||esc(im.alt);
  return `<main class="wrap platePage page"><div class="line">${button(i?'read/'+i:'home',ic('back')+' Return','outline').replace('class="btn','data-return class="btn')}${tag(i?'Chapter '+num(i)+' &nbsp; · &nbsp; Illustration '+j:'Two proposed routes')}<button data-zoom class="btn outline">${ic('expand')} Enlarge</button></div><figure class="paper"><img src="${esc(im.getAttribute('src'))}" alt="${esc(im.alt)}"><figcaption>${caption}</figcaption></figure>
- <div class="actions center">${j>1?button('plate/'+i+'/'+(j-1),ic('back')+' Previous figure','outline'):''}${i&&j<chapters[i-1].images?button('plate/'+i+'/'+(j+1),'Next figure '+ic('arrow')):''}</div></main>`
+ <div class="actions center">${j>1?button('plate/'+i+'/'+(j-1),ic('back')+' Previous figure','outline'):''}${i?chapterDiscussion('01.'+num(i)):''}${i&&j<chapters[i-1].images?button('plate/'+i+'/'+(j+1),'Next figure '+ic('arrow')):''}</div></main>`
 }
 
 

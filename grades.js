@@ -87,6 +87,10 @@ const GradeReader=(()=>{
    heading.replaceChildren(i?'Extensions':'Solutions in the main text',total);
   });
   NotesUI.attach(reader,model.pins);
+  // Attach discussion links after the source notes have been matched to the edition.
+  for(const card of reader.querySelectorAll('article[data-chapter]')){
+   card.querySelector('.trail a')?.insertAdjacentHTML('afterend',chapterDiscussion(card.dataset.chapter));
+  }
   track(reader,nav);
   const compact=()=>document.querySelector('.appendixView').offsetWidth<760;
   for(const a of nav.querySelectorAll('a'))a.addEventListener('click',()=>{if(compact())$('#gradeNav').open=false});

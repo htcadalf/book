@@ -10,7 +10,7 @@ The book explores what a body–computer interface would need to sense, how an A
 
 ## Reading the book
 
-This repository contains the static website for version 0.37. The site includes 22 chapters, four introductions, the solution grading appendix and earlier Part 1 editions.
+This repository contains the static website for version 0.40. The site includes 22 chapters, four introductions, the solution grading appendix and earlier Part 1 editions.
 
 | Collection | Reading files |
 | --- | --- |
@@ -31,6 +31,10 @@ The PDF buttons in the reader supply the filenames used by the chapter and appen
 ## Editions and verification
 
 Each current chapter, introduction and appendix PDF carries a DigiCert document timestamp and records its matching HTML file’s SHA-256 fingerprint. Preserve the exact bytes of both files. Earlier editions show their recorded dates and may predate independent timestamping.
+
+## Discuss the book
+
+[Find a chapter discussion](https://github.com/htcadalf/book/discussions/24) or [discuss the whole book](https://github.com/htcadalf/book/discussions/1). Each chapter in the [online reader](https://book.htcadalf.workers.dev/#book) links directly to its thread.
 
 ## Corrections and permissions
 
