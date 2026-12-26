@@ -4,13 +4,13 @@
 
 How could artificial intelligence help us stay healthy or cure disease? How would that actually work? What equipment would it need?
 
-![An engineered worker cell beside a host cell exchanges messages with an AI system.](art/worker-transformer.png)
+![A magnified view of a man’s upper arm shows a teal engineered worker cell touching a gold host cell. Arrows show the worker exchanging signals with an AI system represented by a transformer diagram on a monitor.](art/worker-transformer.png)
 
 The book explores what a body–computer interface would need to sense, how an AI could decide what to do, and how to carry out that decision in the right place. It appears in installments. Readers with relevant expertise are invited to challenge the reasoning, identify missing evidence, or suggest better tests.
 
 ## Reading the book
 
-This repository contains the static website for version 0.40. The site includes 22 chapters, four introductions, the solution grading appendix and earlier Part 1 editions.
+This repository contains the static website for version 0.41. The site includes 22 chapters, four introductions, the solution grading appendix and earlier Part 1 editions.
 
 | Collection | Reading files |
 | --- | --- |

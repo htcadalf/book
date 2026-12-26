@@ -189,27 +189,19 @@
 .hero .workerExample{width:100%;max-width:520px;justify-self:center;margin:0 auto;container-type:inline-size;mix-blend-mode:multiply}
 .workerMap{position:relative}
 #worker-enlarge{display:block;cursor:zoom-in}
-.workerMap .mapTag{position:absolute;transform:translate(-50%,-50%);font:600 max(11px,3.05cqw)/1.13 var(--sans);letter-spacing:-.007em;white-space:nowrap}
+/* The enlarged view carries the same labels as classes instead of IDs. */
+.workerMap .mapTag{position:absolute;transform:translate(-50%,-50%);font:400 max(11px,3.05cqw)/1.13 var(--sans);letter-spacing:-.007em;color:var(--ink);text-align:center;text-wrap:balance}
 .workerMap .mapTag span{position:relative;z-index:1;display:block}
-.workerMap .mapTag:has(i) span{background:#fdfcf8;padding:.35em .42em}
-.workerMap .mapTag i{position:absolute;left:50%;top:50%;height:1px;background:#2a453b;transform-origin:0 50%;pointer-events:none}
+.workerMap .mapTag:has(i) span{background:#fff;padding:.2em .15em}
+.workerMap .mapTag i{position:absolute;left:50%;top:calc(50% - .5px);height:1px;background:#2a453b;transform-origin:0 50%;pointer-events:none}
 .workerMap .mapTag i::after{content:"";position:absolute;right:0;top:50%;transform:translate(50%,-50%);width:.9cqw;height:.9cqw;background:#19392f;border-radius:50%;box-shadow:0 0 0 .22cqw #fff9}
-#worker-host{left:16.7%;top:9%}
-#worker-host i{width:20.52cqw;transform:rotate(77.05deg)}
-#worker-cell{left:44.3%;top:7.8%}
-#worker-cell i{width:19.1cqw;transform:rotate(96deg)}
-#worker-ai{left:83.4%;top:14.6%}
-#worker-cell,#worker-ai{font-weight:700;font-size:max(11px,3.3cqw);color:#004c69;letter-spacing:-.012em}
+.workerMap :is(#worker-host,.worker-host){left:19.9%;top:8.6%;white-space:nowrap}
+.workerMap :is(#worker-host,.worker-host) i{width:21.6058cqw;transform:rotate(88.6739deg)}
+.workerMap :is(#worker-cell,.worker-cell){left:47.3%;top:8.6%;width:35%}
+.workerMap :is(#worker-cell,.worker-cell) i{width:19.9540cqw;transform:rotate(108.4047deg)}
+.workerMap :is(#worker-ai,.worker-ai){left:82.9%;top:14%;width:32%}
 @container site (max-width:695px){.hero .workerExample{max-width:445px;margin-top:26px}}
-@container (max-width:348px){
- .workerMap .mapTag,#worker-cell,#worker-ai{font-size:clamp(9.5px,3.4cqw,11px)}
- .workerMap .mapTag:has(i) span{padding-inline:.15em}
- #worker-host{font-size:clamp(9.5px,3.22cqw,11px)}
-}
-@container (max-width:284px){
- .workerMap .mapTag,#worker-cell,#worker-ai,#worker-host{font-size:9.6px}
- #worker-cell span{white-space:normal;text-align:center;width:28cqw;text-wrap:balance;line-height:1.02;padding:1px 0}
-}
+@container (max-width:348px){.workerMap .mapTag{font-size:clamp(9.6px,3.22cqw,11px)}}
 
 /* Homepage for readers working on rejuvenation. */
 .repairHome .argument{padding-block:clamp(42px,5.2cqw,75px)}
@@ -244,17 +236,10 @@
 /* Shorter opening and the author's multi-paragraph introduction. */
 .repairHome .hero #maintenance-question{margin-bottom:1.05em}
 .repairHome #interface{white-space:pre-line}
-.workerMap #worker-ai,.workerMap .worker-ai{left:83.2%;top:12.5%;width:31%;white-space:normal;text-align:center;text-wrap:balance}
-.workerMap .worker-host{left:16.7%;top:9%}
-.workerMap .worker-host i{width:20.52cqw;transform:rotate(77.05deg)}
-.workerMap .worker-cell{left:44.3%;top:7.8%}
-.workerMap .worker-cell i{width:19.1cqw;transform:rotate(96deg)}
-.workerMap .worker-cell,.workerMap .worker-ai{font-weight:700;font-size:max(11px,3.3cqw);color:#004c69}
 .workerDialog .workerExample{margin:0;width:100%;container-type:inline-size;mix-blend-mode:multiply}
 .workerDialog{color:var(--ink);background:var(--paper);border:0;box-shadow:0 8px 50px #071e2350;border-radius:8px;padding:0}
 .workerDialog{width:min(96vw,130vh,1536px);max-width:96vw;max-height:94vh}
 .workerDialog>button{position:absolute;right:7px;bottom:6px;z-index:2;background:var(--paper);font:25px/1 var(--sans);width:32px;height:32px;border-radius:50%}
-@container(max-width:355px){.workerMap .worker-cell span{white-space:normal;text-align:center;width:28cqw;text-wrap:balance;font-size:9px;line-height:1.04;padding:1px 0}}
 .workerDialog::backdrop{background:#0c2925a8}
 /* Opening questions and the five-scene illustration. */
 .repairHome .hero #maintenance-question{max-width:none;margin-bottom:clamp(19px,2cqw,30px)}

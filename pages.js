@@ -91,7 +91,7 @@ function home(){return `<main class="repairHome">
   <figure class="workerExample" id="worker-example">
     <div class="workerMap" id="worker-illustration">
       <a id="worker-enlarge" href="art/worker-transformer.png" aria-label="Open the labeled illustration at full size">
-        <img id="worker-picture" src="art/worker-transformer.png" width="1536" height="1024" fetchpriority="high" alt="In a magnified view of a forearm, a blue engineered worker cell touches a gold host cell. The worker sends a report to a computer and receives a reply. The monitor shows a diagram of a transformer model.">
+        <img id="worker-picture" src="art/worker-transformer.png" width="1536" height="1024" fetchpriority="high" alt="A magnified view of a man’s upper arm shows a teal engineered worker cell touching a gold host cell. Arrows show the worker exchanging signals with an AI system represented by a transformer diagram on a monitor.">
       </a>
       <div id="worker-host" class="mapTag"><span>Host cell</span><i aria-hidden="true"></i></div>
       <div id="worker-cell" class="mapTag"><span>Engineered worker cell</span><i aria-hidden="true"></i></div>
