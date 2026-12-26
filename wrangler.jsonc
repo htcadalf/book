@@ -1,7 +1,14 @@
 {
   "name": "book",
   "compatibility_date": "2026-06-01",
-  "main": "cloudflare/hold.js",
+  "main": "cloudflare/reader.js",
   "workers_dev": true,
-  "preview_urls": false
+  "preview_urls": false,
+  "build": { "command": "node cloudflare/stage.mjs" },
+  "assets": {
+    "directory": "./_production",
+    "binding": "ASSETS",
+    "html_handling": "none",
+    "run_worker_first": true
+  }
 }
