@@ -43,7 +43,7 @@ function header(){return `<header class="mast"><div class="wrap line">${logo.rep
  <nav aria-label="Site">${nav('book','The book',['book','chapter','read','pdf','plate','grades','combined'].includes(category))}${nav('editions','Editions',['editions','history','draft'].includes(category))}${discussionLink('Discussions')}${nav('about','About',['about','ai'].includes(category))}</nav>
  <div class="extras"><a href="https://github.com/htcadalf/book" aria-label="GitHub repository">GitHub ${ic('external',15)}</a></div>
  </div></header>`}
-function sitePages(){return {...Volumes.routes,combined:['Part 1 · Combined v1.7',combined],ai:['Writing with AI',aiPage],grades:['Solution grading',gradePage],home:['Home',home],book:['The book',Volumes.catalogue],editions:['Editions',editions],rights:['Reading and sharing',rights],about:['About the book',about]}}
+function sitePages(){return {...Volumes.routes,combined:['Part 1 · Combined v1.7',combined],ai:['Writing with AI',aiPage],grades:['Solution grading appendix',gradePage],home:['Home',home],book:['The book',Volumes.catalogue],editions:['Editions',editions],rights:['Reading and sharing',rights],about:['About the book',about]}}
 function revisionLine(){
  if(typeof SiteRevision==='undefined')return '';
  const entry=SiteRevision.pages[route];
@@ -224,6 +224,7 @@ async function render(){
  const grading=v==='grades'?await GradeReader.load().catch(error=>{console.error(error);return null}):null;
  if(token!==latestRender)return;
  if(route)posByPage.set(route,scrollY);
+ if(category==='grades')GradeReader.unmount();
  beforePage();
  let view=sitePages()[v==='chapter'?id:v];
  const valid=(n,max)=>Number.isInteger(n)&&n>0&&n<=max;
@@ -261,7 +262,7 @@ stage.addEventListener('click',e=>{
  if(d.full)go('plate/'+part+'/'+d.full);
  if(d.zoom!=null){let big=$('.paper').classList.toggle('large');if(category==='pdf')zoomLevel=big;a.innerHTML=ic('expand',16)+(big?' Fit':' Enlarge')}
  if(d.return!=null&&plateSource){e.preventDefault();returning=plateSource;go(plateSource.page);plateSource=null}
- if(a.getAttribute('href')==='#'+route){e.preventDefault();scrollTo(0,0)}
+ if(a.getAttribute('href')==='#'+route&&(category!=='grades'||location.hash==='#grades')){e.preventDefault();scrollTo(0,0)}
 });
 stage.addEventListener('input',e=>{if(['versionQuery','textOnly'].includes(e.target.id))filterVersions()});
 function jumpSheet(e){

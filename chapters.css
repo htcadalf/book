@@ -235,8 +235,27 @@
 #gradeNav summary,#gradeGroups a{overflow-wrap:anywhere}
 #gradeQuery{width:100%;min-width:0;background:transparent;color:var(--ink);border:1px solid #bdcfc3;border-radius:4px;padding:10px 12px;font:14px/1.45 var(--sans)}
 .gradeStatus{font:13px/1.4 var(--sans);color:var(--muted);margin:6px 0}
-#gradeGroups h3,#reader.assessments .kicker{font:600 12px/1.5 var(--sans);letter-spacing:.092em;text-transform:uppercase;color:var(--rust)}
-#gradeGroups h3{margin:22px 0 8px}
+#reader.assessments .kicker{font:600 12px/1.5 var(--sans);letter-spacing:.092em;text-transform:uppercase;color:var(--rust)}
+.appendixView .readingMain{container:appendix / inline-size}
+.appendixView .readerNav{gap:6px 18px;flex-wrap:wrap}
+.appendixView .readerNav .appendixLabel{align-items:baseline;gap:12px}
+.appendixView .appendixLabel h1{font:400 21px/1.2 var(--serif);letter-spacing:-.026em;color:var(--green)}
+#gradeSection{color:var(--rust);font:600 13px/1.35 var(--sans);white-space:nowrap}
+.appendixView .readerNav .typeTools{margin-right:0}
+@container appendix (max-width:675px){
+ .appendixView .readerNav{padding:8px 0}
+ .appendixView .readerNav .appendixLabel{flex-basis:100%;justify-content:space-between}
+ .appendixView .readerNav .typeTools{margin-right:auto}
+}
+@container appendix (max-width:390px){
+ .appendixView .readerNav{column-gap:10px}
+ .appendixView .readerNav .appendixLabel{gap:6px}
+ .appendixView .appendixLabel h1{font-size:clamp(16px,6cqw,18px)}
+ #gradeSection{font-size:12px}
+}
+#gradeGroups h3{margin:22px 0 8px;font:600 15px/1.4 var(--sans);color:var(--rust);letter-spacing:normal;text-transform:none;text-wrap:pretty}
+#gradeGroups h3 small{display:block;font:400 13px/1.5 var(--sans);color:var(--muted)}
+#gradeGroups details:has(a[aria-current]) summary{color:var(--rust)}
 #gradeGroups details{border-top:1px solid var(--line)}
 #gradeGroups summary{font:550 14px/1.45 var(--sans);padding:10px 0;gap:6px;white-space:normal}
 #gradeGroups a:not([hidden]){display:block;font:14px/1.38 var(--sans);padding:7px 10px;color:var(--muted);border-left:2px solid var(--line)}
@@ -251,6 +270,7 @@
 #reader.assessments dt{font-weight:650}
 #reader.assessments dd{margin:0}
 #reader.assessments article{border-top:1px solid var(--line);padding:1.65em 0 2.3em}
+#reader.assessments article:focus-visible{outline:2px solid var(--rust);outline-offset:7px;border-radius:2px}
 #reader.assessments article .line{justify-content:space-between;flex-wrap:wrap;gap:8px}
 #reader.assessments .badge{font:600 14px/1.4 var(--sans);padding:4px 10px;border-radius:3px;color:var(--green);background:#e7eee4}
 #reader.assessments h2{margin:.4em 0 .5em;text-wrap:pretty;line-height:1.16;letter-spacing:-.028em}

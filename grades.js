@@ -24,10 +24,11 @@ const GradeReader=(()=>{
    </div></aside>
    <div class="readingMain">
     <div class="readerNav line">
-     <div><button data-type="-1" aria-label="Smaller text">A−</button><button data-type="1" aria-label="Larger text">A+</button></div>
+     <div class="appendixLabel"><h1>Solution grading appendix</h1><span id="gradeSection"></span></div>
+     <div class="typeTools"><button data-type="-1" aria-label="Smaller text">A−</button><button data-type="1" aria-label="Larger text">A+</button></div>
      ${pdf(true)}<a href="#grades" class="appendixTop">Contents ${ic('up',15)}</a>
     </div>
-    <div class="fileFacts"><div>Part 2 &nbsp;·&nbsp; Solution grading appendix ${a.version} &nbsp;·&nbsp; ${a.pages} PDF pages<br><span><time datetime="${a.time}" title="DigiCert timestamp">${date} · ${a.time.slice(11,19)} UTC</time></span></div></div>
+    <div class="fileFacts"><div>Part 2 &nbsp;·&nbsp; Appendix ${a.version} &nbsp;·&nbsp; ${a.pages} PDF pages<br><span><time datetime="${a.time}" title="DigiCert timestamp">${date} · ${a.time.slice(11,19)} UTC</time></span></div></div>
     <div id="reader" class="chapterText assessments" style="--reading:${readingSize}px">
      <p class="summary">Each block assesses the evidence for one proposed solution. It explains which steps have been demonstrated and what remains to be shown for the solution as a whole.</p>
     </div>
@@ -77,7 +78,16 @@ const GradeReader=(()=>{
   }
   reader.replaceChildren(...model.text.children);
   nav.replaceChildren(...model.nav.querySelectorAll(':scope > h3,:scope > details'));
+  // Count assessments in the displayed edition.
+  const headings=[...nav.querySelectorAll('h3')];
+  headings.forEach((heading,i)=>{
+   const count=reader.querySelectorAll(i?'article.ext':'article.main').length;
+   const total=document.createElement('small');
+   total.textContent=count+(count===1?' assessment':' assessments');
+   heading.replaceChildren(i?'Extensions':'Solutions in the main text',total);
+  });
   NotesUI.attach(reader,model.pins);
+  track(reader,nav);
   const compact=()=>document.querySelector('.appendixView').offsetWidth<760;
   for(const a of nav.querySelectorAll('a'))a.addEventListener('click',()=>{if(compact())$('#gradeNav').open=false});
   box.oninput=()=>{
@@ -93,9 +103,46 @@ const GradeReader=(()=>{
     }
     d.hidden=!count;d.open=!!q&&!!count;hits+=count;
    }
+   for(const heading of headings){
+    let next=heading.nextElementSibling;
+    while(next?.matches('details[hidden]'))next=next.nextElementSibling;
+    heading.hidden=!next?.matches('details');
+   }
    $('.gradeStatus').textContent=q?(hits+' '+(hits===1?'assessment':'assessments')):'';
    
   };
+ }
+ // Track the block under the toolbar, even when the reader scrolls past a linked section.
+ let detach;
+ function unmount(){detach?.();detach=null}
+ function track(reader,nav){
+  const bar=$('.appendixView .readerNav'),section=$('#gradeSection');
+  const cards=[...reader.querySelectorAll('article')];
+  const links=new Map([...nav.querySelectorAll('a')].map(a=>[a.hash,a]));
+  let current=null,offset=0,height=0;
+  function update(){
+   const edge=bar.getBoundingClientRect().bottom+18;
+   // Reflow of earlier assessments can move the reader several sections away.
+   if(current&&height!==reader.offsetHeight){
+    const box=current.getBoundingClientRect();
+    scrollBy({top:box.top+offset*box.height-edge,behavior:'instant'});
+   }
+   height=reader.offsetHeight;
+   const row=cards.find(a=>a.getBoundingClientRect().bottom>edge+1);
+   const box=row?.getBoundingClientRect();
+   const active=box&&box.top<=edge+1?row:null;
+   if(active)offset=Math.max(0,(edge-box.top)/box.height);
+   if(current===active)return;
+   if(current)links.get(entry(current.id))?.removeAttribute('aria-current');
+   current=active;
+   section.textContent=current?(current.querySelector('.kicker').textContent.match(/§[\w.]+/)?.[0]||'Ch. '+current.dataset.chapter):'';
+   if(current)links.get(entry(current.id))?.setAttribute('aria-current','location');
+  }
+  const resize=new ResizeObserver(update);
+  resize.observe(reader);
+  resize.observe(bar);
+  window.addEventListener('scroll',update,{passive:true});
+  detach=()=>{resize.disconnect();window.removeEventListener('scroll',update)};
  }
  function position(){
   const hash=location.hash.split('~')[1]||'';
@@ -108,7 +155,6 @@ const GradeReader=(()=>{
    const current=nav?.querySelector('a[href="#grades~'+hash+'"]');
    if(current){
     current.closest('details').open=true;
-    current.setAttribute('aria-current','location');
     const list=current.closest('.stay');
     if(getComputedStyle(list).position==='sticky')list.scrollTop+=current.getBoundingClientRect().top-list.getBoundingClientRect().top-list.clientHeight/2;
    }
@@ -124,6 +170,6 @@ const GradeReader=(()=>{
   align();
   requestAnimationFrame(()=>{align()});
  }
- return {entry,page,listing,load,mount,position};
+ return {entry,page,listing,load,mount,unmount,position};
 })();
 function gradePage(){return GradeReader.page()}
