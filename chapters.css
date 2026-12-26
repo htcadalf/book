@@ -278,3 +278,25 @@
  .gradeListing .readEntry small{font-size:12px}
 }
 @media print{.appendixView .screen,.gradeNavigation{display:none!important}}
+
+/* The same ordered chapter links appear on the homepage and Part 2 opening page. */
+.readingGuide .platformContents,#reader.chapterText .platformContents{
+  list-style:none;padding:0;margin:0;min-width:0;border-bottom:1px solid var(--line)
+}
+.platformContents li{margin:0;padding:0}
+.readingGuide .platformContents a,#reader.chapterText .platformContents a{
+  display:grid;grid-template-columns:3.55em minmax(0,1fr);align-items:baseline;
+  gap:.68em;padding:.51em 0;border-top:1px solid var(--line);text-decoration:none;
+  font:400 16px/1.4 var(--sans);letter-spacing:normal;color:var(--ink)
+}
+#reader.chapterText .platformContents a{font-size:max(16px,.88em)}
+#reader.chapterText .platformContents a::after{content:none}
+.platformContents a b{font-size:.88em;font-weight:600;color:var(--rust);font-variant-numeric:tabular-nums}
+.readingGuide .platformContents a span,#reader.chapterText .platformContents a span{
+  color:inherit;font:inherit;letter-spacing:inherit;overflow-wrap:anywhere
+}
+.platformContents a:is(:hover,:focus-visible) span{text-decoration:underline;text-underline-offset:.2em}
+.readingGuide .platformContents a:hover{color:var(--rust)}
+@container (min-width:950px){
+ .readingGuide:has(.platformContents)>div:first-child{position:sticky;top:calc(var(--barH) + 30px)}
+}

@@ -39,12 +39,16 @@ const Volumes=(()=>{
    ${GradeReader.listing()}
    ${button('book','Browse all chapters '+ic('arrow',16),'primary')}</section>`;
  }
+ // Derive both expanded lists from the same reading order as the sidebar.
+ const platformContents=()=>rows.filter(r=>r.part===2&&r.code!=='02.00').map(r=>
+  `<li><a href="#${r.route}"><b>${esc(r.code)}</b> <span>${esc(r.name)}</span></a></li>`
+ ).join('');
  function homeTwo(){
   return `<section class="wrap split long ruled argument readingGuide" aria-labelledby="part-two-start"><div>
     ${tag('Part 2')}<h2 id="part-two-start">The platform</h2>
     <p id="platform-entry">How could an AI receive reports from cells and send instructions back? Part 2 explores two designs. One uses the circulation. The other uses a living conduit.</p>
     ${button('chapter/2/0','Read Part 2 '+ic('arrow'),'textLink')}</div>
-    <div class="chapterList">${[1,100,200,2].map((n,i)=>`<a href="#chapter/2/${n}"><span>${['02.01','2A','2B','02.02'][i]}</span><b>${['System Architecture','The circulation-mediated architecture','The living-conduit architecture','Basic Maintenance Operations'][i]}</b>${ic('arrow',23)}</a>`).join('')}</div></section>`;
+    <ul class="platformContents" aria-label="Part 2 contents">${platformContents()}</ul></section>`;
  }
  function page(r){
   const i=rows.indexOf(r),prev=rows[i-1],next=rows[i+1];
@@ -60,7 +64,7 @@ const Volumes=(()=>{
      
     </div>
     <div class="fileFacts"><div>Part ${r.part} · ${r.code} &nbsp;/&nbsp; Collection ${sets[r.part-1].version} · Manuscript ${r.version}<br><span>${stamp(r)} &nbsp;·&nbsp; ${r.pages} PDF ${r.pages===1?'page':'pages'}</span></div>${r.noteKey?`<details class="noteGuide"><summary>Source notes</summary><p>Hover over a citation or focus it with Tab to see its justification. Select the small <b>i</b> to keep the note open. Select the citation itself to open the source.</p></details>`:''}</div>
-    <div class="chapterText" id="reader" style="--reading:${readingSize}px"></div>
+    <div class="chapterText" id="reader" style="--reading:${readingSize}px">${r.code==='02.00'?`<template id="platformIndex">${platformContents()}</template>`:''}</div>
     <nav class="leafTurn" aria-label="Reading order">${prev?`<a href="#${prev.route}">${ic('back')}<span><small>Previous · ${prev.code}</small>${esc(prev.name)}</span></a>`:'<a href="#book">All chapters</a>'}
     ${next?`<a href="#${next.route}"><span><small>Next · ${next.code}</small>${esc(next.name)}</span>${ic('arrow')}</a>`:'<a href="#grades">Solution grading appendix →</a>'}</nav>
     <div class="leafEnd"><a href="#book">All chapters</a>${r.part===1?`<a href="#history/${Number(r.code.slice(-2))}">Earlier drafts</a>`:next?'<a href="#grades">Solution grading appendix</a>':''}</div>
@@ -99,6 +103,16 @@ const Volumes=(()=>{
   if(!body){
    area.innerHTML='<p class="notice">The chapter could not be loaded. Reload this page or download the PDF above.</p>';
    return;
+  }
+  // Expand the online contents without rewriting the HTML paired with the signed PDF.
+  const index=area.querySelector('#platformIndex');
+  if(index){
+   const [first,...rest]=body.querySelectorAll('.part-opening ul.part-contents');
+   if(first){
+    first.classList.add('platformContents');
+    first.replaceChildren(index.content);
+    for(const list of rest)list.remove();
+   }
   }
   area.replaceChildren(body);
   const code=area.closest('[data-chapter]').dataset.chapter;
