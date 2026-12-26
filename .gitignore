@@ -1,0 +1,16 @@
+# Local preview and editorial material
+local.key
+Review notes.json
+server.py
+tmp/
+Snapshots/
+Site history/
+Edition tools/
+_production/
+*.docx
+*.zip
+.env
+.env.*
+__pycache__/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
+<title>Chapter 5 · Early draft · Previous Attempts and Limitations · Gabriel Borden</title><style>body{font-family:Georgia,serif; font-size:19px;line-height:1.64;color:#223b34;background:#fcfbf7;max-width:42rem;margin:4rem auto;padding:0 5%;overflow-wrap:anywhere}
+header,footer{font:15px/1.6 system-ui,sans-serif;border-bottom:1px solid #c2cdc6;padding-bottom:1em;margin:1.5em 0}header small{color:#993e1f;letter-spacing:.08em;font-weight:bold;text-transform:uppercase}
+footer{border-top:1px solid #c2cdc6;border-bottom:0;padding-top:1em}h1,h2,h3{font-family:Georgia,serif;line-height:1.2;font-weight:normal;break-after:avoid}h1{font-size:2.25rem}h2{margin-top:1.8em}a{color:#17624f;text-underline-offset:3px}table{border-collapse:collapse;font:14px/1.45 system-ui,sans-serif}td,th{padding:.5em;border:1px solid #abbab1;text-align:left}tr{break-inside:avoid}p{orphans:3;widows:3} @media print{body{font-size:11pt;margin:0;max-width:none;background:white;padding:0;color:black}header,footer{font-size:9pt}table{font-size:9pt}a{color:inherit;text-decoration:none}@page{margin:2cm}}</style></head>
+<body><header><small>How to Cure All Diseases and Live Forever</small><div>Gabriel Borden, MD &nbsp; / &nbsp; Part 1 · Aging and Disease</div><h1>Previous Attempts and Limitations</h1><strong>Chapter 5 · Early draft</strong> &nbsp; / &nbsp; File date · 2026-04-17</header>
+<article><p>“The telephone is a good way to talk to people without having to offer them a drink.”</p>
+<p>-Fran Lebowitz</p>
+<p>Having established some bounds, heuristics, and motivations in the previous chapters, we can now begin to home in on specific solutions and features. One final detour, however, is in order to assess the status and transferability of previous or overlapping ideas and projects.</p>
+<h3>What Won’t Work, and What Has Come Before</h3>
+<p>This is not the first attempt to imagine some whizz-bang system of little agents that magically keep you healthy, cure aging, and augment human capabilities. Notably, Eric Drexler and Ray Kurzweil offered visions of nanobots decades ago (<a href="https://doi.org/10.1103/PhysRevA.34.2272" rel="noopener noreferrer" target="_blank">Drexler, 1986</a>; <a href="https://doi.org/10.1145/1102168.1102172" rel="noopener noreferrer" target="_blank">Kurzweil, 2005</a>). These won’t work, at least not for comprehensive maintenance and remediation.</p>
+<p>Such schemes certainly can target problems in the way that drugs do, essentially, but with more intelligence and agency. Actually, CAR-T cells are an example of an extant engineered "nanobot" that treats certain cancers (CAR-T cells are cell-sized, one might argue, but the engineering aspects of them, the genes and receptors, are very much on the nano scale).</p>
+<p>The limitations, however, are the same as small-molecule drugs: they go where they go, and do what they do on their own. There is no closed loop smaller than the organismal level (Is the cancer responding? Is there too much inflammation?) and no whole-system integration and intelligence besides the physician and patient making slow adjustments to treatment using the same basic decision loop as any other treatment.</p>
+<p>Substituting engineered cells for small molecule drugs does allow much more intelligence to be packed into the effector, but it’s unlikely that any sufficiently small device (including a cell) can incorporate the full intelligence we eventually might hope to bring to bear–a detailed AI model of the body, its organs, its cells, and the underlying chemistry. Moreover, even nanobots or engineered cells packed with intelligence will only have a local view; they will be feeling only their part of the elephant in the dark. To integrate data from the huge number of agents, and allow processing by an intelligence, the signals must be combined.</p>
+<p>The free-floating nanobot route, even when the nanobots are smartly-engineered cells, bumps up against communication limitations set by physics and combinatorics that engineering can’t obviously solve. Physically, there is no way to talk back and forth with tiny devices at distance, deep inside tissue, and in a massively multiplexed way. There are methods of powering, even sending messages to small devices via radio frequency waves or ultrasound. But it is difficult for structures much smaller than a millimeter to generate signals to talk back, mainly because photons of millimeter wavelength cannot penetrate tissue very far, and wavelengths of generated signals correspond roughly to the dimension of the physical antenna that is emitting them.</p>
+<p>Another problem is that, for a manufactured device, there is no way for it to produce biological molecules. They’d have to be pre-loaded, but then they’d run out, and the repertoire of pre-loaded molecules would be very limited if the device is to be at the nano scale.</p>
+<p>If the “nanobots” are to be engineered cells, like CAR-T cells, the constraints on communication are even more intractable. There is no way for a cell to transduce an externally generated message into a genetic or chemical change that modifies its behavior. That’s not actually true, as the field of optogenetics has wonderfully shown, but optical wavelengths only penetrate tissue a few millimeters at best. There was somewhat of a false start toward stimulation at greater depths using magnetic fields, but so far these have come to naught again because of basic physics (<a href="https://doi.org/10.7554/eLife.17210" rel="noopener noreferrer" target="_blank">Meister, 2016</a>).</p>
+<p>Secreted, barcoded soluble factors are one way partially around this problem, and some clever work has been done (<a href="https://doi.org/10.1038/s41592-023-02128-2" rel="noopener noreferrer" target="_blank">Chen et al., 2024</a>). But once the numbers escalate to the number of floating nanobots (or in our case, leaf nodes) contemplated, the combinatorics quickly makes the approach untenable. To multiplex such a system to hundreds of thousands or millions of nodes is not an information problem; DNA barcoding can easily accommodate millions of unique addresses. But to maintain a robust communication with such secreted or injected molecules, relying on wasteful diffusion for delivery, so many such molecules must be secreted that they will essentially “fill up” the solute capacity of blood, lymph, cerebrospinal fluid, or any other fluid compartment. This is why, for example, the immune system does not maintain all antibodies at high titer (to see what happens when antibody production is unrestrained, see multiple myeloma).</p>
+<p>The inescapable conclusion is that to maintain communication with terminal node effectors (sensors/actuators), it is necessary to maintain a physical connection to every single leaf node, as daunting as that may sound.</p>
+<h3>The Limits of Current Interfaces</h3>
+<p>Physical connections to end nodes is part of some brain-computer interface designs, such as Neuralink and the more-established Utah array (<a href="https://doi.org/10.2196/16194" rel="noopener noreferrer" target="_blank">Musk, 2019</a>; <a href="https://doi.org/10.1016/S0013-4694(96)95176-0" rel="noopener noreferrer" target="_blank">Maynard et al., 1997</a>). As noted previously, these are much, much faster than we need for a Body-Computer Interface (BoCI), and their connection methods are unsuitable for other reasons.</p>
+<p>First, they don’t have any way to produce and deliver molecules. In the case of Neuralink, the system is designed to communicate with cells at the surface of the tissue. There’s no obvious way to insert the electrodes deeper without causing other problems. If the surgical robot implants them centimeters deep, it will need to penetrate all that tissue. As it is, the Neuralink system ingeniously detects and avoids blood vessels; this will not be possible when penetrating centimeters of tissue. Finally, there is no way to gently thread a plastic electrode deeper. Either the electrode is soft, in which case the problem will be like pushing a piece of overcooked linguini through jello, or the electrode will have to be stiff, un-solving the irritation and scarring problems soft electrodes were designed to address, and also instantiating all the evils of robotically inserting the electrode at depth.</p>
+<p>In fact, it is really difficult to imagine any way to non-traumatically push any filamentous medium of physical connection, biological or artificial, centimeters through tissue.</p>
+<h3>Summary of System Specifications</h3>
+<p>To summarize the specifications, informed by these limitations, our BoCI will need to:</p>
+<ul>
+<li>
+<p>Address molecular, spatial, and temporal dimensions simultaneously, as close to the resolution of individual cells as possible.</p>
+</li>
+<li>
+<p>Have both sensors and actuators that operate in these three dimensions.</p>
+</li>
+<li>
+<p>Have two-way wireless communication to an external receiver (without an external receiver, it’s not closed loop), with sufficient capacity to handle the bidirectional data stream.</p>
+</li>
+<li>
+<p>Physically connect all terminal (leaf) nodes to the system.</p>
+</li>
+<li>
+<p>Be installed, maintained, and upgraded with minimum invasiveness.</p>
+</li>
+<li>
+<p>Combine aspects of neural and immune functioning.</p>
+</li>
+<li>
+<p>Incorporate novel functions, such as degrading molecules no endogenous enzyme can.</p>
+</li>
+<li>
+<p>Require no consumables once implanted.</p>
+</li>
+<li>
+<p>Incorporate all the optimizations for any normal implantable medical device: low power, biocompatibility, long service life, non-immunogenicity, graceful failure, easy retrievability, and small size.</p>
+</li>
+</ul>
+<p>Satisfying all these requirements will not be immediately possible of course. So another guiding heuristic should be that some toy version of the BoCI should be constructable now or soon. All aspects that require improvement should be testable in a large-scale, parallel, automatable way wherever possible. The components and methods, even if beginning on a small scale, must be plausibly and appropriately scalable.</p>
+<h3>A Proposed Architecture</h3>
+<p>At last, an outline of our BoCI can be described. The individual parts, and some alternatives, will be detailed in subsequent chapters.</p>
+<p>The terminal nodes of the system should be engineered cells. Cells are the most natural choice, figuratively and literally, since they integrate with the body readily, and can be programmed to manufacture and release all the molecules needed.</p>
+<p>The proximal implanted node(s) present more of a choice, but this will be the end of the system that must close the loop, either with native intelligence and processing, or by passing signals to an external thinking component. There are many, many examples of implanted electronic devices.</p>
+<p>Clearly, at some point, the implanted electronic device(s) will need to communicate with the terminal nodes via some intermediary method. We anticipate that this will be a particularly difficult step, because of the challenges in establishing new, continuous, physical connections over long distances in the body, so it is worth pausing to focus on this issue, because in general, harder design steps constrain easier design steps.</p>
+<p>The body achieves long-range point-to-point connections via axons, as discussed in Chapter 2. However, long axons are grown during development, elongating as the body grows. They can regrow considerable distances if damaged, but only if the supporting infrastructure–a Schwann tube in the peripheral nervous system–remains. Scientists have been trying to get axons to regrow for decades and it’s still a largely unsolved problem. Without a Schwann tube providing the path, the body has the same problem of pushing essentially a piece of overcooked linguini through jello as mentioned above for the deep placement of thin, soft electrodes.</p>
+<p>The solution proposed here will be to combine the natural ability of immune cells to migrate through tissue, combined with the ability of axons to grow in response to stretching. Though axons are thought of mainly as conduits for action potentials, they also traffic molecules bidirectionally, shipping both proteins and RNAs. That transport capability will be important since we’ll need to deliver molecules on target. However, axonal transport is not very fast. Therefore, we will try to minimize the distance traversed by axons or pseudo-axons.</p>
+<p>We’ve worked our way backwards from engineered cells as terminal nodes, connected by axons to, presumably, the cells that sprouted those axons. But we still need to connect to an electronic device. The most direct solution is to grow neuron-like cells on some suitable electronic substrate. There are numerous examples in the literature of growing cells on such devices, and several methods for chip-to-cell communication have been devised.</p>
+<p>Returning to the need to minimize axon length, however, this dictates that these electronic hubs, and the neuron-like cells which grow upon them should be widely distributed in large numbers, so that no point in the body is very far from a hub, and the connecting axons can be short. Since the little electronic hubs will be numerous, they also need to be small, so that they will be unobtrusive to the host and minimally traumatic to implant. However, they will need to be large enough to wirelessly send and receive signals, and to receive power. There are actually several examples of such small devices in the literature. An example of a device implementing many features we’ll also find useful are the “Neurograins” created in the lab of Arto Nurmikko at Brown University (<a href="https://doi.org/10.1038/s41928-021-00631-8" rel="noopener noreferrer" target="_blank">Lee et al., 2021</a>).</p>
+<p>Reviewing the overall scheme, then:</p>
+<ul>
+<li>
+<p>Small (≈ 1mm<sup>3</sup>) electronic communication hubs are pre-seeded with engineered neuron-like cells.</p>
+</li>
+<li>
+<p>T-cell-like cells and Schwann cells are cultured upon the neuron-like cells, which are directly attached to the electronic device substrate.</p>
+</li>
+<li>
+<p>The neuron-like cells extend axon-like projections which attach to the T-cell-like cells.</p>
+</li>
+<li>
+<p>These hub constructs are then implanted at numerous sites subcutaneously (and if necessary in accessible internal areas, such as the gut wall via an endoscope).</p>
+</li>
+<li>
+<p>The T-cell-like cells are directed to migrate through tissue, elongating the axons. The pre-seeded Schwann cells form a Schwann tube as the axon bundle extends, in a manner similar to development.</p>
+</li>
+<li>
+<p>As the axons elongate in a bundle, the bundle should stochastically branch repeatedly, until each branch is just a single T-cell-like cell and its attached axon.</p>
+</li>
+</ul>
+<h3>The Challenge of Integration</h3>
+<p>It’s worth noting here that all these steps above are incredibly difficult. We will need to push a dozen technologies well past their current limits simultaneously and then make them work together. But each component can be tuned with AI. We must ensure we have enough data so that data examples exceed parameters, though Deep Neural Networks (DNNs) have shown a remarkable ability to beat overfitting even when this rule is bent.</p>
+<p>The contention here is that this scheme is a reasonable candidate for the easiest approach that could possibly work, and the challenges lie in the engineering domain in some broad sense, even though “easiest” here means incredibly difficult. The actual final embodiment will no doubt be different in ways that are impossible to predict today, but it’s helpful to have a goal and a starting point.</p>
+<p>Recall that, at the beginning of the Apollo project, there were huge unknowns; major questions such as whether the journey would be accomplished by one integrated craft, or multistaged, as the ultimate design was, were unanswered at inception.</p>
+<p>Another, more cautionary example of technology development is artificial intelligence. Famously, a number of luminaries in the emerging field of information science (John McCarthy, Marvin Minsky, Claude Shannon, along with a handful of other prominent researchers) met in the summer of 1956 with the intent of figuring out AI in a few weeks (<a href="https://doi.org/10.1609/aimag.v27i4.1904" rel="noopener noreferrer" target="_blank">McCarthy et al., 2006</a>). The field subsequently went through decades of busts and booms until finally, the required platform technology came along. Much of the relatively fruitless hard work done during this long winter has, in hindsight, been termed “the bitter lesson” in 2019 by reinforcement learning pioneer Rich Sutton: the futility of grasping for progress before the underlying enabling technology is available (<a href="http://www.incompleteideas.net/IncIdeas/BitterLesson.html" rel="noopener noreferrer" target="_blank">Sutton, 2019</a>).</p>
+<p>If biomedical research, and translational systems biology and anti-aging fields in particular are not to face a winter of neglect due to unfulfilled promises and disillusionment, it is important to make our best estimate of what underlying technologies are actually required for success, and confront these challenges as directly as possible. That’s the point of this book.</p>
+<p>Next, we’ll take a series of deep dives into each component of the proposed BoCI: the details, the problems, and the alternatives.</p>
+<h2>References</h2>
+<p>Chen, A., et al. (2024). Spatially resolved transcriptomics reveals genes associated with breast cancer tumor-stroma interactions. Nature Methods, 21, 1–12.</p>
+<p>Drexler, K. E. (1986). Engines of Creation: The Coming Era of Nanotechnology. Anchor Books.</p>
+<p>Kurzweil, R. (2005). The Singularity Is Near: When Humans Transcend Biology. Viking.</p>
+<p>Lee, J., et al. (2021). Neural recording and stimulation using wireless networks of microimplants. Nature Electronics, 4, 604–614.</p>
+<p>Maynard, E. M., Nordhausen, C. T., &amp; Normann, R. A. (1997). The Utah Intracortical Electrode Array: A recording system for potential neural prostheses. Electroencephalography and Clinical Neurophysiology, 102(3), 228-239.</p>
+<p>McCarthy, J., Minsky, M. L., Rochester, N., &amp; Shannon, C. E. (2006). A proposal for the Dartmouth summer research project on artificial intelligence, August 31, 1955. AI Magazine, 27(4), 12.</p>
+<p>Meister, M. (2016). Physical limits to magnetogenetics. eLife, 5, e17210.</p>
+<p>Musk, E., &amp; Neuralink. (2019). An integrated brain-machine interface platform with thousands of channels. Journal of Medical Internet Research, 21(10), e16194.</p>
+<p>Sutton, R. (2019). The Bitter Lesson. Incomplete Ideas.</p></article>
+<footer>Private reading copy reconstructed on 2026-12-22 from an earlier draft. The source date above identifies the draft record, compilation or file. This copy omits editorial material and illustrations. Source links have been normalized where possible. Early drafts may contain errors. It has no publication date or independent timestamp.<p>© 2026 Gabriel Borden, MD</p></footer></body></html>

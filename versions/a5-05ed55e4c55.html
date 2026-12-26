@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
+<title>Chapter 5 · v7.2 · copy 2 · Previous Attempts and Limitations · Gabriel Borden</title><style>body{font-family:Georgia,serif; font-size:19px;line-height:1.64;color:#223b34;background:#fcfbf7;max-width:42rem;margin:4rem auto;padding:0 5%;overflow-wrap:anywhere}
+header,footer{font:15px/1.6 system-ui,sans-serif;border-bottom:1px solid #c2cdc6;padding-bottom:1em;margin:1.5em 0}header small{color:#993e1f;letter-spacing:.08em;font-weight:bold;text-transform:uppercase}
+footer{border-top:1px solid #c2cdc6;border-bottom:0;padding-top:1em}h1,h2,h3{font-family:Georgia,serif;line-height:1.2;font-weight:normal;break-after:avoid}h1{font-size:2.25rem}h2{margin-top:1.8em}a{color:#17624f;text-underline-offset:3px}table{border-collapse:collapse;font:14px/1.45 system-ui,sans-serif}td,th{padding:.5em;border:1px solid #abbab1;text-align:left}tr{break-inside:avoid}p{orphans:3;widows:3} @media print{body{font-size:11pt;margin:0;max-width:none;background:white;padding:0;color:black}header,footer{font-size:9pt}table{font-size:9pt}a{color:inherit;text-decoration:none}@page{margin:2cm}}</style></head>
+<body><header><small>How to Cure All Diseases and Live Forever</small><div>Gabriel Borden, MD &nbsp; / &nbsp; Part 1 · Aging and Disease</div><h1>Previous Attempts and Limitations</h1><strong>Chapter 5 · v7.2 · copy 2</strong> &nbsp; / &nbsp; Draft record · 2026-10-02</header>
+<article><h2>From the maintenance task to a buildable system</h2>
+<p>To cure disease comprehensively and keep a person alive, maintenance must reach the failures that endogenous repair leaves behind. Aging makes those failures a continuing task; treating one disease does not remove the others. Some repairs can be made with a drug or a shared cellular program. Others require finding a particular lesion, acting there, checking the result, and continuing until function is restored (§§01.01.02–01.01.05; §01.02.05). The engineering problem is to supply that range of operations repeatedly, throughout the tissues that need them.</p>
+<p>The body already provides most of the maintenance machinery, and much of its work can remain local. The opportunity is to supplement its missing capabilities and connect that work to knowledge and equipment that can be renewed outside the body (§01.03.05). Physics permits such continuing maintenance, while setting limits on the power, heat, transport, and communication available to carry it out (§01.04.06). An adequate system must fit those limits and preserve the person while its own parts are serviced or replaced.</p>
+<p>The first economy is to reduce the work the supplement must do. A broadly effective, safe reprogramming treatment could shrink the repair and maintenance burden, but unrepaired material or structural losses would require other effectors (§01.01.04; §01.04.03). To the extent systemic systemic repair, or enhancements to endogenous maintenance work safely, the task left for more elaborate machinery is reduced.</p>
+<p>Organ replacement, including xenotransplantation and organs produced through tissue engineering or bioprinting, could reduce the territory needing in-situ maintenance if those methods become sufficiently capable. Growing an entire replacement body does not remove the central problem. For this book's aim of preserving the person, wholesale replacement stops at the identity-bearing brain: replacing it wholesale would replace the person, while transferring it leaves the body's most information-sensitive organ still needing maintenance. Its repair must preserve acquired organization and continuity in situ. If a platform can maintain or progressively replace the brain's components without losing that continuity, it can probably perform the sensing, spatial control, cellular replacement, and verification needed to maintain other organs in place as well. therefore organ replacement, or, more exotically, whole-body replacement, could reduce workload, but it cannot substitute for a general in-place maintenance capability that crucially includes the identity-bearing organ, the brain.</p>
+<p>Most technologies surveyed here were built for narrower purposes than comprehensive health maintenance. A neural implant was not a failed attempt at whole-body molecular control; chimeric antigen receptor T (CAR-T) cells were not designed as a universal telemetry network; synthetic urinary biomarkers were not meant to identify and command every engineered cell. Robert A. Freitas Jr.'s proposal an important exception. It describes micron-scale, computer-controlled medical nanorobots intended to sense, receive external instructions, repair cells, cure disease, and repair physical injuries. However, its construction path begins only after nanofactories implementing molecular manufacturing become available (<a href="https://doi.org/10.1007/978-90-481-3999-6_23" rel="noopener noreferrer" target="_blank">Freitas, 2010</a>). The proposed solutions here will use engineered human cells as nanobots that nature has already mostly provided, obviating the need for some still far-off nanobot swarm.</p>
+<h2>Cellular workers and the supervision they need</h2>
+<p>Engineered therapeutic cells are a strong starting point for the biological work at the tissue. They can migrate, interpret molecular context, compute simple logic, form selective contacts, secrete factors, kill, recruit other cells, and change state. CAR-T cells, for example, link recognition of a chosen antigen to a local cellular response:</p>
+<p>antigen encounter → receptor activation → cellular response.</p>
+<p>Synthetic Notch (synNotch) receptors make contact-triggered transcription programmable. Roybal et al. coupled recognition of one antigen to production of a CAR recognizing a second, so two antigens jointly gated T-cell killing in tumor models (<a href="https://doi.org/10.1016/j.cell.2016.01.011" rel="noopener noreferrer" target="_blank">Roybal et al., 2016</a>).</p>
+<p>Drug-gated and adapter-based systems add limited external control: a split receptor whose halves assemble only when a small molecule is present, and a switchable receptor whose target and activity are set by a dosed antibody adapter rather than by the receptor itself (<a href="https://doi.org/10.1126/science.aab4077" rel="noopener noreferrer" target="_blank">Wu et al., 2015</a>; <a href="https://doi.org/10.1073/pnas.1524155113" rel="noopener noreferrer" target="_blank">Rodgers et al., 2016</a>).</p>
+<p>Soluble-ligand-sensing synthetic intramembrane proteolysis receptors (SNIPRs) extend this repertoire to diffusible cues. Piraner et al. coupled ligand binding to transcription-factor release: in primary human T cells, 100 ng/mL of transforming growth factor beta 1 produced reporter activation in 82% of cells, versus 1% without added ligand in the illustrated assay. They also built synthetic ligand/receptor pairs for private communication between engineered cells (<a href="https://doi.org/10.1038/s41586-024-08366-0" rel="noopener noreferrer" target="_blank">Piraner et al., 2025</a>).</p>
+<p>These cellular circuits provide local observation and action. <strong>External supervisory integration</strong> would add reports tied to the terminal, territory, or live encounter a procedure must distinguish, and a return route to the place where its next action must occur. An ambiguous encounter could then be assessed using organism-wide history and a larger model. If the decision concerns the cell currently held by a patroller, the instruction must return while that contact persists. In Chapter 01.02’s terms, local sensors and effectors supply observations and inputs, (represented by matrices C and B in control theory convention); external supervision needs access to both.</p>
+<p>Drug and adapter switches can expose a small command alphabet to a population of potential engineered "worker" cells: activate, suppress, eliminate, or retarget. However, to achieve locally specific, time-sensitive control directed by an external process, bidirectional communication and continuity of contact with a single target host cell or other local structure is required while the decision loop plays out.</p>
+<p>The cellular worker and the external controller therefore need an interface matched to their tasks.</p>
+<h2>What remote fields can carry</h2>
+<p>A remote field can deliver energy, convey a command, or carry a report. A two-way maintenance interface must combine the relevant functions: powering an implant, activating an effector, and learning what happened are different accomplishments. Existing electronic implants, acoustic reporters, and remotely actuated cells supply useful pieces of that interface.</p>
+<h3>Electronic relays can communicate through tissue</h3>
+<p>Small implanted electronics can receive power and commands and can report through tissue. Neurograins demonstrated a coordinated network of 48 individually addressed microimplants in a rat and projected a 770-node protocol capacity; StimDust demonstrated a 1.7 mm³ battery-free ultrasonic stimulator with a command downlink and a narrow backscatter uplink reporting whether stimulation occurred (<a href="https://doi.org/10.1038/s41928-021-00631-8" rel="noopener noreferrer" target="_blank">Lee et al., 2021</a>; <a href="https://doi.org/10.1038/s41551-020-0518-9" rel="noopener noreferrer" target="_blank">Piech et al., 2020</a>).</p>
+<p>A later wireless microstimulator network operated with 30 implants in a freely moving rat for three months (<a href="https://doi.org/10.1038/s41467-024-54542-1" rel="noopener noreferrer" target="_blank">Lee et al., 2024</a>).</p>
+<p>These devices remain far larger than mammalian cells and expose mainly electrical variables. For a radio uplink, shrinking the antenna relative to wavelength tightens the trade between useful bandwidth and radiation efficiency; increasing frequency can ease electrical-size constraints while increasing tissue attenuation (§01.04.04.04). These mechanisms constrain miniaturization without establishing a universal cellular-size cutoff.</p>
+<p>Depth, power, orientation tolerance, bandwidth, molecular sensing, and node count must be budgeted together. The scale-up problem is preserving attributable, useful communication across thousands of electronic hubs or tens of millions of biological terminals in moving tissue.</p>
+<h3>Biological reporters supply another kind of readout</h3>
+<p>Genetically encoded gas vesicles let engineered cells produce ultrasound contrast. Bourdeau et al. imaged engineered bacteria in mice and detected roughly 100 bacteria per 100-µm voxel in vitro. Farhadi et al. imaged induced gene expression in engineered mammalian cells, with an in-vitro detection limit of roughly three reporter cells per 100-µm voxel. These are population measurements, without a demonstrated individually addressed return channel (<a href="https://doi.org/10.1038/nature25021" rel="noopener noreferrer" target="_blank">Bourdeau et al., 2018</a>; <a href="https://doi.org/10.1126/science.aax4804" rel="noopener noreferrer" target="_blank">Farhadi et al., 2019</a>).</p>
+<p>Acoustic reporters do not yet combine arbitrary payloads from individually identified mobile mammalian cells, rapid channel reuse, millions of stable identities, localization through migration, and commands returned to the same cell.</p>
+<p>An acoustic encoding axis already exists. Bourdeau et al. separated two bacterial reporters using different gas-vesicle collapse thresholds in 2018. Nyström et al. subsequently distinguished two reporter classes by their reversible pressure response, allowing multiplexed imaging without destroying their contrast (<a href="https://doi.org/10.1038/s41592-025-02825-w" rel="noopener noreferrer" target="_blank">Nyström et al., 2025</a>).</p>
+<h3>Actuation still needs a reporting partner</h3>
+<p>Remote fields can also actuate deep tissue. Ferritin-based magnetogenetic explanations failed quantitative scrutiny: proposed effects were five to ten orders of magnitude too weak to account for the reported measurements. Magnetothermal stimulation is a different and physically credible mechanism, using magnetic nanoparticles heated by alternating fields to gate temperature-sensitive channels in vivo (<a href="https://doi.org/10.7554/eLife.17210" rel="noopener noreferrer" target="_blank">Meister, 2016</a>; <a href="https://doi.org/10.1126/science.1261821" rel="noopener noreferrer" target="_blank">Chen et al., 2015</a>).</p>
+<p>Magnetothermal stimulation adds an actuation input; it supplies no measurement channel by itself. In §01.02.02.03’s vocabulary, it changes the input matrix B, which maps available inputs to their direct effects, without adding an observation to C. Optogenetic reach likewise depends on the actuator and illumination protocol. Chen et al. reliably activated ChRmine, a light-gated ion channel, through the intact skull to 7 mm in rat brain using 100-ms pulses; that experiment does not set a universal depth limit for optogenetics, but the physics becomes very challenging at arbitrary human scale tissue depth (<a href="https://doi.org/10.1038/s41587-020-0679-9" rel="noopener noreferrer" target="_blank">Chen et al., 2021</a>).</p>
+<p>These results suggest several roles: electronic relays for external communication, acoustic reporters for biological readout  , and optical or magnetic inputs for selected actions . Ferritin mechanisms rejected by the quantitative calculation cannot supply their proposed actuation under those conditions; the other methods retain useful functions. The remaining gap is a connection that couples a cellular report to an appropriately addressed response. Molecules offer another way to carry that information between cells and external equipment.</p>
+<h2>Carrying reports and commands in molecules</h2>
+<p>A soluble molecular bus would let workers communicate without a continuous physical connection to an electronic relay. Cells could patrol accessible tissue, interpret encounters locally, and secrete reports into shared fluids; soluble instructions would reach cells equipped to recognize them. The arrangement combines mobile inspection with the endocrine system’s use of distributed receivers, adding engineered report and command vocabularies. Fixed sentinels could identify regions and report local conditions, while depots could replenish workers and renew their molecular identities (§02a.04.03.02). Mobility would still depend on tissue access and cell type; the proposal does not require one universal worker to traverse every compartment.</p>
+<p>A first complete service can follow one freshly prepared, individually addressed worker from a finding to an external decision and a measured result (§02.01.05). A mature fleet could also use regional or cohort control: instruct a registered group, let workers apply the program to local findings, and collect reports and supervisory samples. Those service levels impose different identity and communication requirements. A worker following a shared policy need not be individually commandable merely to report an observation; a fresh external decision about one encounter needs an appropriate return route.</p>
+<h3>The reporting precedent</h3>
+<p>Synthetic biomarkers convert distributed biological events into molecular reports collected outside the body. Kwong et al. used ten protease-sensitive peptide substrates attached to nanoparticles; cleavage in mouse models of liver fibrosis and cancer released mass-encoded reporters detected in urine. A later review describes multiplexed and genetically encoded extensions (<a href="https://doi.org/10.1038/nbt.2464" rel="noopener noreferrer" target="_blank">Kwong et al., 2013</a>; <a href="https://doi.org/10.1038/s41568-021-00389-3" rel="noopener noreferrer" target="_blank">Kwong et al., 2021</a>).</p>
+<p>Local biological activity can thus generate a report that traverses a shared compartment and is decoded externally. Pooled reports can support surveillance or regional policy; terminal-specific reports would add attribution. Reporting identity and command identity are separate capabilities: knowing which worker reported does not establish a receptor and delivery path that can command that worker alone. Persistent identities, a report vocabulary, and selective return reception would extend the demonstrated biomarker service.</p>
+<h3>Individually supervised encounters</h3>
+<p>Some repairs require an external decision about one current encounter.  A roaming worker could inspect the target, hold contact, report its findings, and accept a command that applies only to that encounter. The sequence below specifies this demanding individual service; regional policy updates and delayed reports need not keep a target held. Regional delivery and a limited pool of qualified individual receivers are candidate implementations. Direct systemic individual control across the whole fleet remains a research hypothesis (§02a.05.05). In principle:</p>
+<p>cell i →{address a_i+report} external controller →{address a_i+command} cell i.</p>
+<p>Complementary 20-nucleotide DNA strands attached ex vivo to cell surfaces directed sequence-specific cell adhesion and microtissue assembly. A DNA-based T-cell receptor subsequently converted oligonucleotide binding into intracellular signaling and discriminated a single-base change in its ligand. These supply recognition primitives, not a demonstrated systemic return bus (<a href="https://doi.org/10.1073/pnas.0900717106" rel="noopener noreferrer" target="_blank">Gartner &amp; Bertozzi, 2009</a>; <a href="https://doi.org/10.1016/j.cell.2017.03.006" rel="noopener noreferrer" target="_blank">Taylor et al., 2017</a>).</p>
+<p>A roaming terminal could report a finding and retain its association with the target while waiting for an addressed reply.</p>
+<p>The proposed sequence is:</p>
+<p>acquire → inspect → hold → report → decide → act or release → verify.</p>
+<p>Continued cellular adhesion could preserve the target through the transaction . The discriminating quantity is</p>
+<p>P_{hold}(T_{round trip}),</p>
+<p>the probability that target contact survives the full round trip, rather than a categorical wired-versus-wireless distinction. Section 02.01.04 grades this complete transaction and its discriminating tests.</p>
+<h3>The scaling burden is traffic and recovery</h3>
+<p>For an illustrative scale calculation, suppose 10<sup>8</sup> distinct 20-nucleotide address species are each present uniformly in 5 liters at concentration c. This is a benchmark codebook , not a derived required terminal count. Its aggregate concentration would be 10<sup>8</sup>c. Approximate total masses, at about 6,600 g/mol for a 20-mer, are:</p>
+<table>
+<thead>
+<tr>
+<th>Concentration per identity</th>
+<th>Aggregate concentration</th>
+<th>Total mass</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10<sup>-20</sup> M</td>
+<td>1 pM</td>
+<td>∼ 33 ng</td>
+</tr>
+<tr>
+<td>10<sup>-18</sup> M</td>
+<td>100 pM</td>
+<td>∼ 3.3 μ g</td>
+</tr>
+<tr>
+<td>10<sup>-15</sup> M</td>
+<td>100 nM</td>
+<td>∼ 3.3 mg</td>
+</tr>
+</tbody>
+</table>
+<p>These quantities do not mechanically crowd or appreciably thicken blood. Bulk crowding alone therefore does not exclude the bus . The table bounds the standing inventory of one full set of addresses, not the secretion flux a reporting interval consumes.</p>
+<p>The burdens appear elsewhere. Each identity is extremely dilute; recovery is stochastic; silence may mean no event, cell death, failed secretion, degradation, missed sampling, or assay failure. If all 10<sup>8</sup> identities emit equal heartbeats, merely expecting to capture each once has the  coupon-collector scale</p>
+<p>N ln N ≈ 1.8× 10<sup>9</sup></p>
+<p>molecules or reads before quantitative payloads, unequal abundance, loss, redundancy, and error correction. At the table’s top row, that count equals about 61% of the address molecules in a 5-mL draw; at its bottom row, about 0.0006%. The coupon-collector estimate assumes equally represented identities and unbiased sampling; neither percentage accounts for capture losses or guarantees complete coverage.</p>
+<p>Sparse reporting can reduce this load if most inspections resolve locally (§01.03.03). Positive events would report; quiet terminals could be checked through randomized challenge-response, regional summaries, and occasional heartbeats. Viability still depends on their combined traffic and on how quickly a silent failure must be found. The standing-mass calculation closes neither that monitoring budget nor the repeated secretion and clearance budget. Section 02.01.03.05 derives illustrative audit loads across the common fleet range and separates logical transactions from molecular recovery and return delivery.</p>
+<p>The soluble route replaces continuous terminal wiring with molecular transport . Fresh deployments with conventional sampling and administration provide a bounded starting service. Fixed sentinels, depots, local scaffolds and protected-compartment routes could extend its coverage or support a resident fleet; their construction and maintenance would count against any infrastructure advantage. Its principal interface risks are:</p>
+<p><strong>Identity and service lifetime.</strong> The cited surface-address systems install their oligonucleotides ex vivo. The receptor scaffold may be genetically encoded, but the unique oligonucleotide is not automatically regenerated after receptor internalization, membrane turnover, or cell division. A fresh worker needs functional reception through its required external reply; target association and result reporting have separate lifetimes. Reuse or a resident fleet would add renewal, refunctionalization or replacement requirements. The nonrenewal conclusion is an engineering inference from these ex-vivo labeling methods, not a measured in-vivo address-lifetime result.</p>
+<p><strong>Cellular reception.</strong> An external assay can concentrate and amplify a tiny uplink; a cell cannot amplify a command before detecting it. The receiver must respond at a concentration that systemic or regional delivery can actually achieve. Existing synthetic soluble receptors establish selected transduction mechanisms. They do not establish the illustrative 10<sup>8-</sup>address codebook, nor a return receptor operating at a picomolar command concentration. The latter is a separate receiver target, not the 10<sup>-20</sup>–10<sup>-15</sup> M per-address uplink concentrations used to price standing mass in §01.05.05.03; its necessary value remains to be derived from delivery and receptor performance.</p>
+<p><strong>Tissue transport.</strong> A command injected into blood must survive, distribute, exit the appropriate vasculature, cross interstitial matrix, and reach its intended receivers. Individual commands must additionally arrive before their authority expires, including before target release where a live encounter is required. Brain, retina, cartilage, fibrosis, tumors, and poorly perfused tissue will not share one transfer function.</p>
+<p><strong>Immune and chemical compatibility.</strong> Some nucleic-acid chemistries and sequence motifs activate innate sensors; stabilizing modifications also alter protein binding, clearance, tissue distribution, uptake, and manufacturing. Modified RNA nucleosides reduced activation in human dendritic cells and assays of three human Toll-like receptors, TLR3, TLR7, and TLR8, but that supplies a mitigation toolkit rather than evidence that a chronic DNA-address bus will be tolerated (<a href="https://doi.org/10.1016/j.immuni.2005.06.008" rel="noopener noreferrer" target="_blank">Karikó et al., 2005</a>; <a href="https://doi.org/10.1038/s41573-020-0075-7" rel="noopener noreferrer" target="_blank">Roberts et al., 2020</a>).</p>
+<p><strong>Latency and silence.</strong> The complete loop includes secretion, tissue egress, capture, decoding, model inference, command selection or manufacture, reinjection, tissue entry, receptor activation, and acknowledgement. The controller’s computation may be the shortest leg. A nightly-only collector is unlikely to support same-target adjudication unless contacts can be maintained for many hours.</p>
+<p>Each service needs its own complete test. Regional control must join attributable reports, appropriately confined instructions, local action, and outcome checking. Individual encounter control must additionally return the decision to the correct worker while its target and authority remain valid. Failure of that extra step would exclude the affected individual procedure, while leaving qualified regional services available. A maintained living path offers another way to connect workers to external equipment, with a different construction and service burden.</p>
+<h2>Carrying identity and instructions along a living path</h2>
+<p>A persistent connection offers an alternative to sending each report and command through a shared fluid compartment. If a terminal is connected to a known channel, topology helps preserve attribution while the terminal and host tissue move. Electrical communication can carry a small disposition, such as hold, release, abort, or execute an installed action, while slower molecular transport carries richer configuration and cargo.</p>
+<p>Electronic neural interfaces offer precise timing and useful spatial selectivity over electrical state. Deep electrodes can reach internal structures, but distributed coverage requires many chronic trajectories and interfaces, with tissue reaction and maintenance burdens. Voltage and impedance expose only a narrow projection of molecular state, and most ordinary cells lack a convenient high-bandwidth spike language.</p>
+<p>Electrodes can also carry molecular recognition elements. Arroyo-Currás et al. used electrochemical aptamer sensors to track four drugs in separate experiments in rat blood, with measurements as frequent as every 3 seconds and multihour operation, including awake animals. Binding changed electron transfer at the electrode; molecular specificity came from the aptamer (<a href="https://doi.org/10.1073/pnas.1613458114" rel="noopener noreferrer" target="_blank">Arroyo-Currás et al., 2017</a>).</p>
+<p>The comparison with drugs is therefore about the combination of capabilities (§§01.02.03–01.02.05). Drugs can implement sophisticated molecular predicates and exploit context-dependent transport or activation, yet often couple exposure across sites that require different actions. Neural interfaces offer precise electrical location and timing; molecular electrodes add selected chemical measurements. Neither precedent supplies an arbitrary molecular repertoire together with distributed cellular actuation.</p>
+<p>In §01.02.02.03’s terms, the size of B matters less than whether its direct effects and the dynamics they recruit reach the biological directions the task requires. The corresponding question for C is whether measurements distinguish states that call for different actions. Many neural channels do not by themselves establish either alignment for whole-body molecular maintenance; nor does a narrow input alphabet by itself prove formal uncontrollability. Engineered cellular terminals can add local molecular interpretation and action to the wired route.</p>
+<p>A wired Body-Computer Interface (BoCI) would combine the electronic relay’s access to external computation with the cell’s molecular repertoire, using living paths between them. Its proposed advantages are:</p>
+<ul>
+<li>
+<p>deterministic addressed delivery;</p>
+</li>
+<li>
+<p>fast electrical signaling for a narrow disposition, though not for molecular cargo, which moves at hour scale over the routed lengths Part 2 adopts;</p>
+</li>
+<li>
+<p>persistent topological identity;</p>
+</li>
+<li>
+<p>richer bidirectional cargo;</p>
+</li>
+<li>
+<p>better access to protected compartments;</p>
+</li>
+<li>
+<p>and an attributable exchange in which a finding can receive authorization, or an installed operation can return its measured result. Additional preparation and commitment exchanges could extend that service.</p>
+</li>
+</ul>
+<p>It pays with a long serial stack: chronic wet-dry interfaces, one or more cell-compatible command mechanisms, reverse readout, living-wire growth and support, routing, junctions, tethered patrol, and decades of maintenance. Each component has a plausible biological or electronic precedent. Their conjunction at whole-body scale does not. Magnetoelectric implant networks with demonstrated multi-implant power transfer and a passive return link make the electronic relay layer an engineering extrapolation from real hardware rather than a wholly imaginary radio (§02b.01.04); they do not establish the mature node count, whole-body geometry, or biological last mile.</p>
+<p>If its serial interfaces meet their requirements, the wired route could support procedures that benefit from persistent attribution, addressed delivery, and richer cargo. The cost is the connection itself: its construction, tissue occupancy, and continued service. Soluble communication instead lets workers operate without a continuous tether to a relay, subject to molecular delivery and fleet-support requirements. These are different ways to purchase the required control. Section 02b.01.04 grades the wired advantages as an integrated proposal, separately from its magnetoelectric implant-link demonstration. Both routes ultimately depend on what the cellular workers can accomplish once an instruction arrives.</p>
+<p>Delivering a command closes only the communication problem. The repair still needs an effective operation. Many lesions can be contained by secretion, clearance, cell-state control, or replacement. Others involve loss of matrix, innervation, vascular geometry, niche organization, or tissue architecture. In those cases, “turn on repair” may fail because the adult tissue no longer supplies the physical conditions under which the developmental program once operated.</p>
+<p>An axon illustrates the distinction. Growth competence and guidance signals do not create an empty route through dense adult tissue. Peripheral regeneration works best when surviving Schwann-cell and basal-lamina tubes, grafts, or newly organized bridges provide a permissive path, and where the nerve is fully cut that bridge has itself to be built: macrophages sense hypoxia in the gap and drive a polarized vasculature, and Schwann cells then migrate along those vessels, taking regrowing axons with them (<a href="https://doi.org/10.1113/JP270874" rel="noopener noreferrer" target="_blank">Jessen &amp; Mirsky, 2016</a>; <a href="https://doi.org/10.1016/j.cell.2015.07.021" rel="noopener noreferrer" target="_blank">Cattin et al., 2015</a>). A future controller might guide axon regrowth, but it may first have to clear or construct the conduit, align support cells, supply trophic support, preserve perfusion, and define the distal target.</p>
+<p>Tissue-scale signals can organize collective responses. Bioelectric manipulations have altered regenerative polarity and induced <em>Xenopus</em> tail regeneration under otherwise refractory conditions. Toda et al. turned green fluorescent protein (GFP) into a morphogen using secreting cells, extracellular anchors, and engineered receptors. In a roughly 4-mm aggregate of mouse fibroblasts immobilized in agarose, reporter activation approached steady state by about 96 hours; additional circuits supplied inhibitors and feedback. Stapornwongkul et al. used an engineered GFP gradient to replace part of the patterning function of the endogenous Decapentaplegic (Dpp) signal in the developing fly wing, with incomplete restoration of normal pattern (<a href="https://doi.org/10.1242/dev.02812" rel="noopener noreferrer" target="_blank">Adams et al., 2007</a>; <a href="https://doi.org/10.1126/science.abc0033" rel="noopener noreferrer" target="_blank">Toda et al., 2020</a>; <a href="https://doi.org/10.1126/science.abb8205" rel="noopener noreferrer" target="_blank">Stapornwongkul et al., 2020</a>).</p>
+<p>This suggests <strong>control compression</strong>: a controller may be able to select complex collective programs through a limited set of chemical, electrical, mechanical, and contact signals rather than micromanaging every cell. Signals alone do not supply absent matter, free space, perfusion, scaffolds, or connectivity.</p>
+<p>A title-level platform may therefore need an expandable tissue-control repertoire:</p>
+<ul>
+<li>
+<p>local sources, sinks, antagonists, and scavengers;</p>
+</li>
+<li>
+<p>bioelectric and gap-junction control;</p>
+</li>
+<li>
+<p>matrix degradation and deposition;</p>
+</li>
+<li>
+<p>recruitment or placement of progenitors and support cells;</p>
+</li>
+<li>
+<p>temporary organizer cells and local densification of signal sources;</p>
+</li>
+<li>
+<p>conduits and scaffolds;</p>
+</li>
+<li>
+<p>mechanical loading and boundary control;</p>
+</li>
+<li>
+<p>functional verification and explicit stopping rules.</p>
+</li>
+</ul>
+<p>Either communications route could command tissue-remodeling actuators. A platform restricted to sensing, killing, and secretion may nevertheless be unable to restore structures that no longer exist. Morphogenesis need not be necessary for every disease to justify an expandable construction interface for the failures that require it. The combined requirement is now clearer: connect capable biological workers to supervision, allow the workers’ repertoire to grow, and maintain both the workers and their connections over time.</p>
+<h2>What to retain and what the system still needs</h2>
+<p>The comparisons converge on a working functional specification for comprehensive maintenance. Observation and procedural control supply the task (§01.02.02.03; §§01.02.03–01.02.05); endogenous maintenance supplies both capabilities to recruit and gaps to fill (§01.03.03); physical limits set the operating budgets (§§01.04.05–01.04.06). The requirements below collect what the candidate system must be able to do. They remain a working hypothesis about the title-level task, rather than a proved necessary-and-sufficient set. A capability needed somewhere in the platform need not be exercised by every terminal or in every procedure.</p>
+<p>The catalog below separates a useful contribution from the task it leaves unfinished. A physically inadequate mechanism can be set aside for its proposed job. An effective treatment can reduce the maintenance workload, and a partial interface can become part of either branch. A complete architecture must then connect those contributions without losing the observation, action, or service the repair requires. Each entry refers to the preceding discussion rather than treating every technology as an attempted universal cure.</p>
+<table>
+<thead>
+<tr>
+<th>Approach and discussion</th>
+<th>Contribution to retain</th>
+<th>Limit or unfinished task</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reprogramming, stronger endogenous repair, and gene therapy (§01.05.02)</td>
+<td>Reduce damage or supply locally regulated treatments and cellular programs.</td>
+<td>Cannot stand for comprehensive maintenance where residual material, structural, or control deficits remain.</td>
+</tr>
+<tr>
+<td>Organ or body replacement (§01.05.02)</td>
+<td>Replace failing tissue and reduce in-situ workload.</td>
+<td>Leaves continuity-preserving maintenance of the identity-bearing brain unresolved.</td>
+</tr>
+<tr>
+<td>Freitas’s medical nanorobots (§01.05.02)</td>
+<td>A comprehensive repair ambition with sensing, external instructions, and intracellular work.</td>
+<td>Construction depends on molecular-manufacturing nanofactories; it supplies a different development path, not an available cellular interface.</td>
+</tr>
+<tr>
+<td>CAR-T, synNotch, drug/adapter switches, and soluble synthetic receptors (§01.05.03)</td>
+<td>Molecular recognition, local decisions, effectors, population control, and cell–cell signals.</td>
+<td>These demonstrations do not together establish chronic external reporting and return control at the required scope.</td>
+</tr>
+<tr>
+<td>Wireless electronic implants (§01.05.04.01)</td>
+<td>Power, addressed communication, electrical sensing, and stimulation at implant scale.</td>
+<td>Cellular molecular interpretation and actuation need an additional biological interface.</td>
+</tr>
+<tr>
+<td>Acoustic reporters (§01.05.04.02)</td>
+<td>Biological readout through tissue, with multiplexed reporter classes.</td>
+<td>Individual mobile-cell payloads and an addressed return channel remain unestablished.</td>
+</tr>
+<tr>
+<td>Ferritin magnetogenetic mechanisms (§01.05.04.03)</td>
+<td>No actuation capability under the mechanisms rejected by the quantitative analysis.</td>
+<td>Set those mechanisms aside; this verdict does not reject magnetothermal stimulation.</td>
+</tr>
+<tr>
+<td>Magnetothermal and optogenetic actuation (§01.05.04.03)</td>
+<td>Remotely triggered actions where delivery and tissue conditions permit.</td>
+<td>Actuation needs a reporting partner and suitable target selectivity for supervised repair.</td>
+</tr>
+<tr>
+<td>Synthetic biomarkers and molecular recognition (§01.05.05)</td>
+<td>Pooled molecular reports, sequence recognition, and candidate pieces of a soluble bus.</td>
+<td>Renewable identity, command reception, tissue transport, and integrated service remain to be supplied.</td>
+</tr>
+<tr>
+<td>Neural and molecular electrodes (§01.05.06)</td>
+<td>Precise electrical access and selected chemical measurements; possible relay interfaces.</td>
+<td>Neither supplies the full distributed molecular sensing-and-action repertoire.</td>
+</tr>
+<tr>
+<td>Regenerative signaling and tissue engineering (§01.05.07)</td>
+<td>Recruit endogenous construction programs and supply repair components.</td>
+<td>Where structure is missing, signals alone do not supply material, geometry, and verified functional reconstruction.</td>
+</tr>
+<tr>
+<td>AI-guided experimentation (§01.05.09)</td>
+<td>Select experiments, interpret results, and improve repair policies.</td>
+<td>Depends on instruments that can expose the relevant biological states and actions.</td>
+</tr>
+<tr>
+<td>Soluble/roaming and wired maintenance systems (§01.05.10)</td>
+<td>Two proposed ways to integrate cellular work with renewable supervision.</td>
+<td>Neither is established by its component precedents; complete operations and chronic service must be demonstrated.</td>
+</tr>
+</tbody>
+</table>
+<h3>Observation and action</h3>
+<p><strong>Molecular, spatial, and temporal discrimination.</strong> The platform must distinguish states that require different actions, including the same molecular target in different tissues, developmental states, or temporal contexts.</p>
+<p><strong>Bidirectional operation.</strong> It must both observe and act, with readback sufficient to determine whether the action occurred and whether the intended local effect occurred. It must also interpret organism-wide health markers to determine whether the combined local effects produce the desired systemic result.</p>
+<p><strong>Persistent attribution.</strong> Reports, commands, and outcomes must remain attributable to a terminal, territory, or live encounter for as long as the procedure requires. Physical topology and molecular identity are competing implementations.</p>
+<p><strong>Procedural control.</strong> The platform must support conditional branching, sequencing, iteration, stopping rules, timeout, abort, and verification, not merely broadcasts or fixed doses.</p>
+<p><strong>Local autonomy.</strong> Routine and time-critical cases must be resolvable under installed policies. External intelligence should support wider integration, planned supervisory sampling, policy change, and decisions on uncertain, dangerous, or unfamiliar actions.</p>
+<p><strong>Expandable biological authority.</strong> New sensors, enzymes, secreted factors, contact effectors, field generators, replacement cells, and construction tools must be addable without replacing the entire system.</p>
+<h3>Network and anatomical properties</h3>
+<p><strong>Deep-tissue reach.</strong> Communication and actuation must work in the relevant anatomy, including protected and poorly perfused compartments, or have explicit regional substitutes where they do not.</p>
+<p><strong>Scalability.</strong> Node count, addressing, collisions, assay depth, traffic, manufacturing, and maintenance must scale without making communications rather than biology the dominant workload.</p>
+<p><strong>Hierarchical loops.</strong> Fast local reflexes, regional coordination, and slower organism-wide supervision may require different channels and cadences.</p>
+<p><strong>Neural and immune functioning combined.</strong> Attributed point-to-point traffic together with mobile inspection and effector capacity, by whichever implementation supplies it.</p>
+<p><strong>Spatial field control where required.</strong> The platform must be able to create, measure, reshape, and terminate local chemical or electrical fields; source-only control is insufficient where sharp boundaries or reversal are required.</p>
+<h3>Chronic operation</h3>
+<p><strong>Safety and fault containment.</strong> Failure should default to bounded, silent, disarmed, or apoptotic behavior where possible. Irreversible actions require stronger transaction semantics than reversible probes.</p>
+<p><strong>Detectability and graceful degradation.</strong> Failed terminals, missing territories, stale addresses, broken paths, and assay failures must be distinguishable from healthy silence.</p>
+<p><strong>Serviceability.</strong> Components must be replaceable, replenishable, refunctionalizable, retrievable, remappable, or safely abandoned under a defined lifecycle. Installation and repeated servicing must be tolerable at the scale of the intended coverage; a design dependent on recurring major surgery throughout the body would undermine continuing maintenance.</p>
+<p><strong>Avoid depletion-limited routine operation.</strong> Normal service should not depend on a small finite onboard store, although scheduled replacement and external replenishment are admissible. Operating energy comes either from host metabolism or from external fields delivered within specific-absorption-rate limits (§01.04.05).</p>
+<h3>Trainability</h3>
+<p><strong>Controlled perturbation.</strong> The platform must expose actions whose dose, timing, location, and target can be varied deliberately.</p>
+<p><strong>Attributed measurement.</strong> It must connect an intervention to local and organism-level outcomes with uncertainty estimates.</p>
+<p><strong>Versioned policies and parts.</strong> Sensors, effectors, models, and control policies must carry identities and version histories so that outcomes can be compared rather than blended.</p>
+<p><strong>Model correction.</strong> Virtual organisms and patient-specific models are hypotheses, not oracles. The architecture must support the loop</p>
+<p>model → choose experiment → perturb → measure → update model and policy.</p>
+<p><strong>Authority proportional to evidence.</strong> Broad discovery belongs first in simulation, cells, organoids, and model organisms. Human operation should begin with validated actions, bounded adaptation, reversible probes, explicit uncertainty thresholds, and auditable escalation.</p>
+<p><strong>Incremental constructability.</strong> A minimal version of the platform must be constructable now or soon. Each component must support automated testing in parallel, with a credible path from the prototype to larger systems. Early versions must generate evidence about the interfaces and repair procedures that the larger system will depend on.</p>
+<h2>Learning repairs while building the tools</h2>
+<p>A buildable interface and a complete repair manual cannot be developed in strict succession. Better tools expose biological questions that could not previously be tested; the answers determine which tools and control policies are worth developing further. The trainability requirement makes that interaction part of the platform’s job. It also gives artificial intelligence (AI) a concrete role: choose and interpret experiments whose observations and interventions the apparatus can actually supply (§01.01.06).</p>
+<p>AI can already select and execute experiments when robotics and instrumentation expose the relevant states and actions. A-Lab performed 353 closed-loop materials experiments in 17 days; a later author correction narrowed some material-identification and novelty claims but did not retract that experiment count (<a href="https://doi.org/10.1038/s41586-023-06734-w" rel="noopener noreferrer" target="_blank">Szymanski et al., 2023</a>; <a href="https://doi.org/10.1038/s41586-025-09992-y" rel="noopener noreferrer" target="_blank">Szymanski et al., 2026</a>).</p>
+<p>Silver and Sutton describe experiential agents whose actions and observations can extend through sensors, scientific instruments, and laboratory robots; this is a proposed direction for AI, not a demonstration of autonomous comprehensive biology (<a href="https://storage.googleapis.com/deepmind-media/Era-of-Experience/The%20Era%20of%20Experience%20Paper.pdf" rel="noopener noreferrer" target="_blank">Silver &amp; Sutton, 2025</a>).</p>
+<p>The corresponding inference for biology is that a model can test its proposals only where instruments expose the relevant observations and interventions. Models can propose receptors, factors, circuits, or tissue programs; establishing their effects still requires experiments that measure and deliver them. The platform would therefore serve both as therapeutic machinery and as scientific instrumentation.</p>
+<p>For a chosen repair task, experiments could compare systemic, regional, and more selective use of an available effector. They would test whether additional spatial, temporal, or molecular control improves functional outcomes, including cases in which systemic administration is already sufficient.</p>
+<p>The platform’s mature operation contains two nested loops:</p>
+<p>observe → interpret → act → verify</p>
+<p>for the organism, and</p>
+<p>hypothesize → experiment → measure error → revise</p>
+<p>for the science.</p>
+<p>The same architecture could support different maintenance policies at different ages. Early use would emphasize baseline mapping, prevention of cascades, and conservative correction. Later use would also have to address accumulated burdens and restoration campaigns. In both cases, the repair knowledge would grow through measured outcomes, while the sensing and acting machinery could be renewed or extended as the necessary procedures became clearer.</p>
+<p>The details will emerge only after increasingly capable versions exist in real biological systems. A one-channel loop in culture, an organoid, or a mouse can begin measuring sensor reliability, actuator transfer functions, diffusion, target-hold time, tissue response, and model-prediction error. Those experiments will determine whether wired paths, soluble buses, local autonomy, fixed sources, mobile workers, or tissue-control campaigns deserve to scale.</p>
+<p>The development path can therefore begin with a small useful loop and expand where the measurements justify it. Testing systemic, regional, and encounter-specific repairs would establish where additional control pays for its complexity. Testing the communication paths would establish which can supply that control. Together, those experiments turn the broad maintenance ambition into a program for selecting and assembling capabilities.</p>
+<h2>From useful components to a maintenance architecture</h2>
+<p>The pieces now have distinct jobs: engineered cells perform local sensing and biological work; communication carries the reports and instructions that require wider supervision; external equipment preserves knowledge, supports learning, and can be renewed independently of the person. A roaming fleet can combine fixed sentinels, local policies, molecular reports, and regional or group instructions. A wired network can support local workers through maintained connections to electronic relays. Either may include individually supervised encounters where a repair needs them. Both must support outcome checking and replacement of their own parts.</p>
+<p>External supervision would also sample apparently routine encounters to learn and check when local policies remain reliable. Such sampling would complement escalation of uncertain cases and would become denser when context or outcomes changed.</p>
+<p>The two routes organize the connection differently. A soluble bus uses molecular recognition and transport through shared fluids; a wired path uses a maintained connection to preserve attribution and carry traffic. The choice depends on the repair’s reach, timing, cargo, and return-delivery requirements, along with the burden of keeping the route operational. The diagrams below summarize the alternatives, with mAItron naming the external AI controller. Their arrows specify proposed interfaces, not demonstrated complete systems.</p>
+<h3>Wired branch</h3>
+<p>mAItron ↔ external berth ↔ electronic relay ↔ living wired path ↔ terminal cell.</p>
+<p>The wired route places much of the development burden in growing, interfacing, and maintaining the living connection. It offers persistent topological identity, a fast channel for narrow electrical dispositions, and a slower molecular cargo path. Those advantages become available only if the serial interfaces meet their requirements.</p>
+<h3>Soluble communication and the roaming fleet</h3>
+<p> roaming workers and fixed sentinels → molecular reports → collector and mAItron\ → regional or group instructions → qualified workers. </p>
+<p>This diagram shows a possible mature regional service. A bounded individual service begins instead with fresh prepared workers, molecular reports collected conventionally, and addressed replies supplied from outside. If a decision concerns a current encounter, it must return while the required target association remains valid (§01.05.05.02). Depots, sentinels and recurring address renewal would add services beyond that first exchange. Molecular reception, tissue transport, compatibility, useful lifetime and fleet servicing remain technical obligations; large-scale individual control is not established by specifying a private address.</p>
+<h3>Assembling the common system</h3>
+<p>These differences give experiments a decision to make. Compare the same repair at the service level it requires: regional policy where local rules can select the right actions, individual return traffic where a fresh decision must reach one encounter. A regional system may fully serve the first task and fail the second. A command arriving after target release cannot authorize that encounter in either branch. The construction task is to combine qualified services until the residual maintenance work is covered, with unmet requirements still visible (§§01.05.08.01–01.05.08.02).</p>
+<p>The same accounting applies to hybrids. A fixed electronic lattice with autonomous cells can support regional work, but externally adjudicated same-target control also needs a report-and-return route to the roaming worker. Combining devices is useful only where their interfaces complete the required operation (§§01.05.03–01.05.04).</p>
+<p>The branches share most of the biological work: sensors, local classifiers, secretion, contact effectors, safety circuits, and outcome verification. Individual encounter procedures additionally require target holding and encounter memory. Their intervention repertoire may deepen from field modulation to cell replacement, matrix work, or staged tissue remodeling. Soluble and wired services can divide that work by tissue and procedure, provided their combined reach and capacity meet the maintenance task.</p>
+<p>Part 2 begins by making this division of labor concrete: the biological workers, their routes to external equipment, the controller, and the infrastructure that keeps them available. Its opening chapter assigns names and functions, estimates demand, and distinguishes broad policy, regional control, and individual transactions before comparing soluble and wired implementations (§§02.01.03–02.01.07). The subsequent chapters develop the components and interfaces. The target is an adequate, renewable maintenance system. The immediate task is to specify complete operations, assemble useful partial solutions around them, and test which routes can supply the required coverage and control.</p>
+<h2>References</h2>
+<p>Adams, D. S., Masi, A., &amp; Levin, M. (2007). H+ pump-dependent changes in membrane voltage are an early mechanism necessary and sufficient to induce <em>Xenopus</em> tail regeneration. <em>Development</em>, 134, 1323–1335. <a href="https://doi.org/10.1242/dev.02812" rel="noopener noreferrer" target="_blank">DOI</a></p>
+<p>Arroyo-Currás, N., Somerson, J., Vieira, P. A., Ploense, K. L., Kippin, T. E., &amp; Plaxco, K. W. (2017). Real-time measurement of small molecules directly in awake, ambulatory animals. <em>Proceedings of the National Academy of Sciences</em>, 114, 645–650. <a href="https://doi.org/10.1073/pnas.1613458114" rel="noopener noreferrer" target="_blank">DOI</a></p>
+<p>Bourdeau, R. W., Lee-Gosselin, A., Lakshmanan, A., Farhadi, A., Kumar, S. R., Nety, S. P., &amp; Shapiro, M. G. (2018). Acoustic reporter genes for noninvasive imaging of microorganisms in mammalian hosts. <em>Nature</em>, 553, 86–90. <a href="https://doi.org/10.1038/nature25021" rel="noopener noreferrer" target="_blank">DOI</a></p>
+<p>Cattin, A.-L., Burden, J. J., Van Emmenis, L., et al. (2015). Macrophage-induced blood vessels guide Schwann cell-mediated regeneration of peripheral nerves. <em>Cell</em>, 162, 1127–1139. <a href="https://doi.org/10.1016/j.cell.2015.07.021" rel="noopener noreferrer" target="_blank">DOI</a></p>
+<p>Chen, R., Romero, G., Christiansen, M. G., Mohr, A., &amp; Anikeeva, P. (2015). Wireless magnetothermal deep brain stimulation. <em>Science</em>, 347, 1477–1480. <a href="https://doi.org/10.1126/science.1261821" rel="noopener noreferrer" target="_blank">DOI</a></p>
+<p>Chen, R., Gore, F., Nguyen, Q.-A., et al. (2021). Deep brain optogenetics without intracranial surgery. <em>Nature Biotechnology</em>, 39, 161–164. <a href="https://doi.org/10.1038/s41587-020-0679-9" rel="noopener noreferrer" target="_blank">DOI</a></p>
+<p>Farhadi, A., Ho, G. H., Sawyer, D. P., Bourdeau, R. W., &amp; Shapiro, M. G. (2019). Ultrasound imaging of gene expression in mammalian cells. <em>Science</em>, 365, 1469–1475. <a href="https://doi.org/10.1126/science.aax4804" rel="noopener noreferrer" target="_blank">DOI</a></p>
+<p>Freitas, R. A., Jr. (2010). Comprehensive nanorobotic control of human morbidity and aging. In G. M. Fahy, M. D. West, L. S. Coles, &amp; S. B. Harris (Eds.), <em>The future of aging: Pathways to human life extension</em> (pp. 685–805). Springer. <a href="https://doi.org/10.1007/978-90-481-3999-6_23" rel="noopener noreferrer" target="_blank">DOI</a></p>
+<p>Gartner, Z. J., &amp; Bertozzi, C. R. (2009). Programmed assembly of 3-dimensional microtissues with defined cellular connectivity. <em>Proceedings of the National Academy of Sciences</em>, 106, 4606–4610. <a href="https://doi.org/10.1073/pnas.0900717106" rel="noopener noreferrer" target="_blank">DOI</a></p>
+<p>Jessen, K. R., &amp; Mirsky, R. (2016). The repair Schwann cell and its function in regenerating nerves. <em>The Journal of Physiology</em>, 594, 3521–3531. <a href="https://doi.org/10.1113/JP270874" rel="noopener noreferrer" target="_blank">DOI</a></p>
+<p>Karikó, K., Buckstein, M., Ni, H., &amp; Weissman, D. (2005). Suppression of RNA recognition by Toll-like receptors: The impact of nucleoside modification and the evolutionary origin of RNA. <em>Immunity</em>, 23, 165–175. <a href="https://doi.org/10.1016/j.immuni.2005.06.008" rel="noopener noreferrer" target="_blank">DOI</a></p>
+<p>Kwong, G. A., von Maltzahn, G., Murugappan, G., et al. (2013). Mass-encoded synthetic biomarkers for multiplexed urinary monitoring of disease. <em>Nature Biotechnology</em>, 31, 63–70. <a href="https://doi.org/10.1038/nbt.2464" rel="noopener noreferrer" target="_blank">DOI</a></p>
+<p>Kwong, G. A., Ghosh, S., Gamboa, L., Patriotis, C., Srivastava, S., &amp; Bhatia, S. N. (2021). Synthetic biomarkers: A twenty-first century path to early cancer detection. <em>Nature Reviews Cancer</em>, 21, 655–668. <a href="https://doi.org/10.1038/s41568-021-00389-3" rel="noopener noreferrer" target="_blank">DOI</a></p>
+<p>Lee, J., Leung, V., Lee, A.-H., et al. (2021). Neural recording and stimulation using wireless networks of microimplants. <em>Nature Electronics</em>, 4, 604–614. <a href="https://doi.org/10.1038/s41928-021-00631-8" rel="noopener noreferrer" target="_blank">DOI</a></p>
+<p>Lee, A.-H., Lee, J., Leung, V., Larson, L., &amp; Nurmikko, A. (2024). Patterned electrical brain stimulation by a wireless network of implantable microdevices. <em>Nature Communications</em>, 15, 10093. <a href="https://doi.org/10.1038/s41467-024-54542-1" rel="noopener noreferrer" target="_blank">DOI</a></p>
+<p>Meister, M. (2016). Physical limits to magnetogenetics. <em>eLife</em>, 5, e17210. <a href="https://doi.org/10.7554/eLife.17210" rel="noopener noreferrer" target="_blank">DOI</a></p>
+<p>Nyström, N. N., Jin, Z., Bennett, M. E., Zhang, R., Swift, M. B., &amp; Shapiro, M. G. (2025). Multiplexed ultrasound imaging of gene expression. <em>Nature Methods</em>, 22, 2594–2600. <a href="https://doi.org/10.1038/s41592-025-02825-w" rel="noopener noreferrer" target="_blank">DOI</a></p>
+<p>Piech, D. K., Johnson, B. C., Shen, K., et al. (2020). A wireless millimetre-scale implantable neural stimulator with ultrasonically powered bidirectional communication. <em>Nature Biomedical Engineering</em>, 4, 207–222. <a href="https://doi.org/10.1038/s41551-020-0518-9" rel="noopener noreferrer" target="_blank">DOI</a></p>
+<p>Piraner, D. I., Abedi, M. H., Duran Gonzalez, M. J., et al. (2025). Engineered receptors for soluble cellular communication and disease sensing. <em>Nature</em>, 638, 805–813. <a href="https://doi.org/10.1038/s41586-024-08366-0" rel="noopener noreferrer" target="_blank">DOI</a></p>
+<p>Roberts, T. C., Langer, R., &amp; Wood, M. J. A. (2020). Advances in oligonucleotide drug delivery. <em>Nature Reviews Drug Discovery</em>, 19, 673–694. <a href="https://doi.org/10.1038/s41573-020-0075-7" rel="noopener noreferrer" target="_blank">DOI</a></p>
+<p>Roybal, K. T., Rupp, L. J., Morsut, L., et al. (2016). Precision tumor recognition by T cells with combinatorial antigen-sensing circuits. <em>Cell</em>, 164, 770–779. <a href="https://doi.org/10.1016/j.cell.2016.01.011" rel="noopener noreferrer" target="_blank">DOI</a></p>
+<p>Silver, D., &amp; Sutton, R. S. (2025). Welcome to the era of experience. Chapter preprint for <em>Designing an Intelligence</em>, MIT Press. <a href="https://storage.googleapis.com/deepmind-media/Era-of-Experience/The%20Era%20of%20Experience%20Paper.pdf" rel="noopener noreferrer" target="_blank">Source</a></p>
+<p>Stapornwongkul, K. S., de Gennes, M., Cocconi, L., Salbreux, G., &amp; Vincent, J.-P. (2020). Patterning and growth control in vivo by an engineered GFP gradient. <em>Science</em>, 370, 321–327. <a href="https://doi.org/10.1126/science.abb8205" rel="noopener noreferrer" target="_blank">DOI</a></p>
+<p>Szymanski, N. J., Rendy, B., Fei, Y., et al. (2023). An autonomous laboratory for the accelerated synthesis of inorganic materials. <em>Nature</em>, 624, 86–91. <a href="https://doi.org/10.1038/s41586-023-06734-w" rel="noopener noreferrer" target="_blank">DOI</a></p>
+<p>Szymanski, N. J., Rendy, B., Fei, Y., et al. (2026). Author correction: An autonomous laboratory for the accelerated synthesis of inorganic materials. <em>Nature</em>. <a href="https://doi.org/10.1038/s41586-025-09992-y" rel="noopener noreferrer" target="_blank">DOI</a></p>
+<p>Taylor, M. J., Husain, K., Gartner, Z. J., Mayor, S., &amp; Vale, R. D. (2017). A DNA-based T cell receptor reveals a role for receptor clustering in ligand discrimination. <em>Cell</em>, 169, 108–119.e20. <a href="https://doi.org/10.1016/j.cell.2017.03.006" rel="noopener noreferrer" target="_blank">DOI</a></p>
+<p>Wu, C.-Y., Roybal, K. T., Puchner, E. M., Onuffer, J., &amp; Lim, W. A. (2015). Remote control of therapeutic T cells through a small molecule–gated chimeric receptor. <em>Science</em>, 350, aab4077. <a href="https://doi.org/10.1126/science.aab4077" rel="noopener noreferrer" target="_blank">DOI</a></p>
+<p>Toda, S., McKeithan, W. L., Hakkinen, T. J., Lopez, P., Klein, O. D., &amp; Lim, W. A. (2020). Engineering synthetic morphogen systems that can program multicellular patterning. <em>Science</em>, 370, 327–331. <a href="https://doi.org/10.1126/science.abc0033" rel="noopener noreferrer" target="_blank">DOI</a></p></article>
+<footer>Private reading copy reconstructed on 2026-12-22 from an earlier draft. The source date above identifies the draft record, compilation or file. This copy omits editorial material and illustrations. Source links have been normalized where possible. Early drafts may contain errors. It has no publication date or independent timestamp.<p>© 2026 Gabriel Borden, MD</p></footer></body></html>

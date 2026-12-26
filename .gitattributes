@@ -1,0 +1,5 @@
+# Preserve release bytes on every checkout, including HTML bound to a PDF timestamp.
+* -text
+*.pdf binary
+*.png binary
+*.jpg binary
