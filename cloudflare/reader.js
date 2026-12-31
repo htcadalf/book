@@ -1,3 +1,4 @@
+import { previous } from "./previous.js";
 import { createRemoteJWKSet, jwtVerify } from "jose";
 
 const apex = "https://htcadalf.com";
@@ -49,6 +50,15 @@ export default {
       return deny();
     }
 
+    // Only exact, previously issued version keys select archived PDFs.
+    const key = url.searchParams.get("v");
+    const archived = previous.get(url.pathname + (key ? "?v=" + key : "")) ?? previous.get(url.pathname);
+    if (archived) {
+      return new Response(null, {status: 302, headers: {
+        ...(isPreview ? privateHeaders : baseHeaders),
+        "Location": url.origin + archived, "Cache-Control": "no-store"
+      }});
+    }
     // Cloudflare's html_handling is "none": preserve signed /index.html
     // paths, especially the solution-grading links embedded in chapter PDFs.
     if (url.pathname === "/") url.pathname = "/index.html";

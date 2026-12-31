@@ -12,12 +12,12 @@ The book explores what a body–computer interface would need to sense, how an A
 
 ## Chapters published to date
 
-This repository contains the static website for version 0.46. The site includes 21 chapters, four introductions, the solution grading appendix and earlier Part 1 editions.
+This repository contains the static website for version 0.47. The site includes 21 chapters, four introductions, the solution grading appendix and previous editions of both parts.
 
 | Collection | Reading files |
 | --- | --- |
-| Part 1 · The problem of biological maintenance · v1.4 | [Chapters and opening page](editions/chapters/part1/) |
-| Part 2 · Engineering a body-computer interface · v1.4 | [Chapters and introductions](editions/chapters/part2/) |
+| Part 1 · The problem of biological maintenance · v1.7 | [Chapters and opening page](editions/chapters/part1/) |
+| Part 2 · Engineering a body-computer interface · v1.5 | [Chapters and introductions](editions/chapters/part2/) |
 | Solution grading · v1.0 | [Appendix PDF](editions/solution-grading/v1.0/index.pdf) |
 
 To read the interactive edition locally, run this command from the repository root with Python 3 installed.
@@ -31,6 +31,8 @@ Open [the website](http://127.0.0.1:8000/) or go straight to [the contents](http
 The PDF buttons in the reader supply the filenames used by the chapter and appendix links. Save related PDFs together in one folder. Cross-document links require a compatible PDF reader. The Web links in the PDFs point to [htcadalf.com](https://htcadalf.com/).
 
 ## Editions and verification
+
+[Previous chapter editions](https://htcadalf.com/editions/archive/v1.4/index.html) preserve both v1.4 collections, including the original grading appendix. The [archive files](editions/archive/v1.4/) retain their original names and timestamps.
 
 Each current chapter, introduction and appendix PDF carries a DigiCert document timestamp and records its matching HTML file’s SHA-256 fingerprint. Preserve the exact bytes of both files. Earlier editions show their recorded dates and may predate independent timestamping.
 

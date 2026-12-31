@@ -17,11 +17,32 @@ const draftLink=x=>'draft/'+x.id;
 const historyDate=s=>new Date(s+'T12:00:00').toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric'});
 const dateSource=a=>`<time datetime="${a.date}">${historyDate(a.date)}</time><small>${esc(a.basis)}</small>`;
 const chapterRecords=n=>Archive.items.filter(a=>a.ch===n);
+function previousCollections(){
+ return BookFiles.archive.map(set=>{
+  const row=r=>{
+   const url=encodeURI(r.path), title=esc(r.name);
+   const label=r.code==='app'?'Appendix':r.code;
+   return `<li><a class="pastTitle" href="${url}.html"><span class="pastCode">${label}</span><span>${title}
+     <small>${r.code==='app'?'Appendix':'Manuscript'} ${r.version} · <time datetime="${r.time}" title="DigiCert timestamp · ${r.time}">${historyDate(r.time.slice(0,10))}</time> UTC</small></span></a>
+     <a class="pastPdf" href="${url}.pdf" download="${esc(r.file)}.pdf" aria-label="Download earlier PDF of ${title}">${ic('down',15)} PDF</a></li>`;
+  };
+  const group=n=>{
+   const list=set.rows.filter(r=>r.part===n);
+   return `<details><summary>Part ${n} <span>Collection ${set.collection}</span></summary>
+    <ul>${list.map(row).join('')}</ul></details>`;
+  };
+  return `<section class="pastCollections"><h2>Earlier chapter editions</h2>
+    <p>These are the files replaced in the latest update. Select a title to read the earlier text. Each date comes from the original PDF timestamp.</p>
+    ${group(1)}${group(2)}
+    <a class="textLink" href="${set.directory}/index.html">Both complete ${set.collection} collections ${ic('arrow',16)}</a>
+   </section>`;
+ }).join('');
+}
 function editions(){
  const first=Archive.items.reduce((d,v)=>v.date<d?v.date:d,Archive.prepared);
  return `<main class="wrap page editionsPage"><div class="pageLead">${tag('Parts 1 and 2')}<h1>Editions</h1>
  <p class="big">The book appears one part or chapter at a time. When an installment changes, both versions stay here so you can compare them.</p></div>
- ${Volumes.edition()}<div class="feature split"><div>${tag('Earlier combined Part 1 &nbsp; · &nbsp; v'+latest.version)}<h2>${partTitles[1]}</h2><p>Five chapters · ${latest.pages} pages · ${latest.date}</p></div>
+ ${Volumes.edition()}${previousCollections()}<div class="feature split"><div>${tag('Earlier combined Part 1 &nbsp; · &nbsp; v'+latest.version)}<h2>${partTitles[1]}</h2><p>Five chapters · ${latest.pages} pages · ${latest.date}</p></div>
  <div class="actions">${button('combined','Read HTML '+ic('arrow'))}${button('pdf/1','Print layout','outline')}${pdfDownload(latest,'PDF with notes')}</div></div>
  <div class="editionInfo"><p>In this earlier edition, hover over a citation or tap its note. In the downloaded PDF, open a margin comment to read the justification. Hover support varies by PDF reader.</p>
  <details><summary>PDF record &nbsp; · &nbsp; Edition date</summary><p>This reading copy adds source notes to v${latest.version}. The date on the title page comes from the original edition record. This PDF has no independent timestamp.</p><p>${latest.annotations} source notes · ${latest.dois} DOI links · ${latest.size} MB</p><p>The SHA-256 checksum identifies this copy.</p><code>${latest.digest}</code></details></div>

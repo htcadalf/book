@@ -9,11 +9,11 @@ const BookFiles={
    "chapter": false,
    "route": "chapter/1/0",
    "pages": 1,
-   "version": "v0.16",
-   "time": "2026-12-25T03:55:24Z",
+   "version": "v0.17",
+   "time": "2026-12-31T03:47:48Z",
    "file": "01.00 - Part 1",
    "path": "editions/chapters/part1/01.00",
-   "pdfKey": "4bbe830f6cbf9342"
+   "pdfKey": "b4515c5d35f5dd50"
   },
   {
    "part": 1,
@@ -24,28 +24,28 @@ const BookFiles={
    "route": "chapter/1/1",
    "pages": 16,
    "version": "v8.62",
-   "time": "2026-12-25T04:50:57Z",
+   "time": "2026-12-31T03:47:50Z",
    "file": "01.01 - Aging and Disease",
    "path": "editions/chapters/part1/01.01",
    "topic": 1,
-   "pdfKey": "3c52ae4f002b8a14",
+   "pdfKey": "3fb72620f56ee36c",
    "noteKey": "5ac12c400649b47c"
   },
   {
    "part": 1,
    "section": "one",
    "code": "01.02",
-   "name": "Homeostasis and Drugs",
+   "name": "Homeostasis and the Limits of Drug Therapy",
    "chapter": true,
    "route": "chapter/1/2",
-   "pages": 13,
-   "version": "v8.60",
-   "time": "2026-12-25T19:46:35Z",
-   "file": "01.02 - Homeostasis and Drugs",
+   "pages": 16,
+   "version": "v8.64",
+   "time": "2026-12-31T18:47:08Z",
+   "file": "01.02 - Homeostasis and the Limits of Drug Therapy",
    "path": "editions/chapters/part1/01.02",
    "topic": 2,
-   "pdfKey": "bc5e87ba12723c26",
-   "noteKey": "f6a9172278742a25"
+   "pdfKey": "a879064488df6094",
+   "noteKey": "47d7a3a3395dc4e6"
   },
   {
    "part": 1,
@@ -56,11 +56,11 @@ const BookFiles={
    "route": "chapter/1/3",
    "pages": 17,
    "version": "v6.40",
-   "time": "2026-12-25T04:34:39Z",
+   "time": "2026-12-31T03:47:51Z",
    "file": "01.03 - Endogenous Control and Maintenance Systems",
    "path": "editions/chapters/part1/01.03",
    "topic": 3,
-   "pdfKey": "6464708721dfaf49",
+   "pdfKey": "9a91d64c3bb4e436",
    "noteKey": "b3579a7c1da07c4b"
   },
   {
@@ -72,11 +72,11 @@ const BookFiles={
    "route": "chapter/1/4",
    "pages": 11,
    "version": "v4.52",
-   "time": "2026-12-25T04:51:03Z",
+   "time": "2026-12-31T03:47:53Z",
    "file": "01.04 - The Limits of Self-Repair",
    "path": "editions/chapters/part1/01.04",
    "topic": 4,
-   "pdfKey": "b0607a98088b7cf7",
+   "pdfKey": "c6f6fd1331faed97",
    "noteKey": "f61f95f91bf82522"
   },
   {
@@ -88,11 +88,11 @@ const BookFiles={
    "route": "chapter/1/5",
    "pages": 13,
    "version": "v7.63",
-   "time": "2026-12-25T04:51:05Z",
+   "time": "2026-12-31T03:47:54Z",
    "file": "01.05 - Toward AI-Controlled Cellular Maintenance",
    "path": "editions/chapters/part1/01.05",
    "topic": 5,
-   "pdfKey": "ffcdd471ee80b230",
+   "pdfKey": "db6cbb839862f17c",
    "noteKey": "3614d68e287b54c1"
   },
   {
@@ -103,26 +103,26 @@ const BookFiles={
    "chapter": false,
    "route": "chapter/2/0",
    "pages": 1,
-   "version": "v1.31",
-   "time": "2026-12-26T04:41:20Z",
-   "file": "Part_2_02.00_Introduction_Superclean_v1.1",
+   "version": "v1.32",
+   "time": "2026-12-31T03:47:56Z",
+   "file": "Part_2_02.00_Introduction_Superclean_v1.2",
    "path": "editions/chapters/part2/02.00",
-   "pdfKey": "e1337e6f6d6c1529"
+   "pdfKey": "6867cfc9ac1273b6"
   },
   {
    "part": 2,
    "section": "two",
    "code": "02.01",
-   "name": "System Architecture",
+   "name": "Two Designs for a Body–Computer Interface",
    "chapter": true,
    "route": "chapter/2/1",
    "pages": 25,
-   "version": "v15.65",
-   "time": "2026-12-25T22:21:02Z",
-   "file": "Part_2_02.01_Superclean_v1.0",
+   "version": "v15.66",
+   "time": "2026-12-31T03:47:57Z",
+   "file": "Part_2_02.01_Superclean_v1.1",
    "path": "editions/chapters/part2/02.01",
    "topic": 7,
-   "pdfKey": "c72673d20d5c3d6b",
+   "pdfKey": "53ab2512814e9ef8",
    "noteKey": "51222f63acb1db07"
   },
   {
@@ -134,10 +134,10 @@ const BookFiles={
    "route": "chapter/2/100",
    "pages": 2,
    "version": "v1.32",
-   "time": "2026-12-25T22:21:02Z",
-   "file": "Part_2_02a.00_Introduction_Superclean_v1.0",
+   "time": "2026-12-31T03:47:58Z",
+   "file": "Part_2_02a.00_Introduction_Superclean_v1.1",
    "path": "editions/chapters/part2/02a.00",
-   "pdfKey": "63eb70267a2ff4af"
+   "pdfKey": "53134ff7fd9528a5"
   },
   {
    "part": 2,
@@ -212,11 +212,11 @@ const BookFiles={
    "route": "chapter/2/105",
    "pages": 9,
    "version": "v1.20",
-   "time": "2026-12-25T22:21:08Z",
-   "file": "Part_2_02a.05_Superclean_v1.0",
+   "time": "2026-12-31T03:48:00Z",
+   "file": "Part_2_02a.05_Superclean_v1.1",
    "path": "editions/chapters/part2/02a.05",
    "topic": 12,
-   "pdfKey": "0c2239c98e026667"
+   "pdfKey": "55fddccc5c890904"
   },
   {
    "part": 2,
@@ -227,10 +227,10 @@ const BookFiles={
    "route": "chapter/2/200",
    "pages": 3,
    "version": "v3.27",
-   "time": "2026-12-26T04:41:23Z",
-   "file": "Part_2_02b.00_Introduction_Superclean_v1.1",
+   "time": "2026-12-31T03:48:01Z",
+   "file": "Part_2_02b.00_Introduction_Superclean_v1.2",
    "path": "editions/chapters/part2/02b.00",
-   "pdfKey": "169a6a5a703d9ebc"
+   "pdfKey": "7e2b6c43d61ef3f8"
   },
   {
    "part": 2,
@@ -384,24 +384,24 @@ const BookFiles={
    "chapter": true,
    "route": "chapter/2/210",
    "pages": 24,
-   "version": "v11.37",
-   "time": "2026-12-25T22:21:20Z",
-   "file": "Part_2_02b.10_Superclean_v1.0",
+   "version": "v11.38",
+   "time": "2026-12-31T03:48:03Z",
+   "file": "Part_2_02b.10_Superclean_v1.1",
    "path": "editions/chapters/part2/02b.10",
    "topic": 22,
-   "pdfKey": "c40a113263b028bc",
+   "pdfKey": "186cd0a57695ad00",
    "noteKey": "f819a684876d78e4"
   }
  ],
  "sets": [
   {
    "part": 1,
-   "version": "v1.4",
-   "pages": 71
+   "version": "v1.7",
+   "pages": 74
   },
   {
    "part": 2,
-   "version": "v1.4",
+   "version": "v1.5",
    "pages": 287
   }
  ],
@@ -411,8 +411,8 @@ const BookFiles={
    "version": "v1.0",
    "path": "editions/solution-grading/v1.0/index",
    "file": "Part_2_Solution_Grading_Superclean_v1.0",
-   "time": "2026-12-25T22:22:14Z",
-   "pdfKey": "9c41ac5efa0ec0ef",
+   "time": "2026-12-31T03:48:04Z",
+   "pdfKey": "c99c158e621812cc",
    "pages": 80,
    "groups": [
     {
@@ -426,7 +426,7 @@ const BookFiles={
       "sg-02-01-07",
       "sg-02-01-08"
      ],
-     "file": "Part_2_02.01_Superclean_v1.0",
+     "file": "Part_2_02.01_Superclean_v1.1",
      "path": "editions/chapters/part2/02.01"
     },
     {
@@ -459,7 +459,7 @@ const BookFiles={
      "blocks": [
       "sg-02a-05-02"
      ],
-     "file": "Part_2_02a.05_Superclean_v1.0",
+     "file": "Part_2_02a.05_Superclean_v1.1",
      "path": "editions/chapters/part2/02a.05"
     },
     {
@@ -565,11 +565,175 @@ const BookFiles={
       "sg-02b-10-02b-01-02",
       "sg-02b-10-07"
      ],
-     "file": "Part_2_02b.10_Superclean_v1.0",
+     "file": "Part_2_02b.10_Superclean_v1.1",
      "path": "editions/chapters/part2/02b.10"
     }
    ],
    "blocks": 72
+  }
+ ],
+ "archive": [
+  {
+   "collection": "v1.4",
+   "directory": "editions/archive/v1.4",
+   "rows": [
+    {
+     "part": 1,
+     "version": "v0.16",
+     "file": "01.00 - Part 1",
+     "time": "2026-12-25T03:55:24Z",
+     "pages": 1,
+     "pdfKey": "4bbe830f6cbf9342",
+     "code": "01.00",
+     "name": "Opening page",
+     "path": "editions/archive/v1.4/01.00 - Part 1",
+     "current": "chapter/1/0"
+    },
+    {
+     "part": 1,
+     "version": "v8.62",
+     "file": "01.01 - Aging and Disease",
+     "time": "2026-12-25T04:50:57Z",
+     "pages": 16,
+     "pdfKey": "3c52ae4f002b8a14",
+     "code": "01.01",
+     "name": "Aging and Disease",
+     "path": "editions/archive/v1.4/01.01 - Aging and Disease",
+     "current": "chapter/1/1"
+    },
+    {
+     "part": 1,
+     "version": "v8.60",
+     "file": "01.02 - Homeostasis and Drugs",
+     "time": "2026-12-25T19:46:35Z",
+     "pages": 13,
+     "pdfKey": "bc5e87ba12723c26",
+     "code": "01.02",
+     "name": "Homeostasis and Drugs",
+     "path": "editions/archive/v1.4/01.02 - Homeostasis and Drugs",
+     "current": "chapter/1/2"
+    },
+    {
+     "part": 1,
+     "version": "v6.40",
+     "file": "01.03 - Endogenous Control and Maintenance Systems",
+     "time": "2026-12-25T04:34:39Z",
+     "pages": 17,
+     "pdfKey": "6464708721dfaf49",
+     "code": "01.03",
+     "name": "Endogenous Control and Maintenance Systems",
+     "path": "editions/archive/v1.4/01.03 - Endogenous Control and Maintenance Systems",
+     "current": "chapter/1/3"
+    },
+    {
+     "part": 1,
+     "version": "v4.52",
+     "file": "01.04 - The Limits of Self-Repair",
+     "time": "2026-12-25T04:51:03Z",
+     "pages": 11,
+     "pdfKey": "b0607a98088b7cf7",
+     "code": "01.04",
+     "name": "The Limits of Self-Repair",
+     "path": "editions/archive/v1.4/01.04 - The Limits of Self-Repair",
+     "current": "chapter/1/4"
+    },
+    {
+     "part": 1,
+     "version": "v7.63",
+     "file": "01.05 - Toward AI-Controlled Cellular Maintenance",
+     "time": "2026-12-25T04:51:05Z",
+     "pages": 13,
+     "pdfKey": "ffcdd471ee80b230",
+     "code": "01.05",
+     "name": "Toward AI-Controlled Cellular Maintenance",
+     "path": "editions/archive/v1.4/01.05 - Toward AI-Controlled Cellular Maintenance",
+     "current": "chapter/1/5"
+    },
+    {
+     "part": 2,
+     "version": "v1.31",
+     "file": "Part_2_02.00_Introduction_Superclean_v1.1",
+     "time": "2026-12-26T04:41:20Z",
+     "pages": 1,
+     "pdfKey": "e1337e6f6d6c1529",
+     "code": "02.00",
+     "name": "Opening page",
+     "path": "editions/archive/v1.4/Part_2_02.00_Introduction_Superclean_v1.1",
+     "current": "chapter/2/0"
+    },
+    {
+     "part": 2,
+     "version": "v15.65",
+     "file": "Part_2_02.01_Superclean_v1.0",
+     "time": "2026-12-25T22:21:02Z",
+     "pages": 25,
+     "pdfKey": "c72673d20d5c3d6b",
+     "code": "02.01",
+     "name": "System Architecture",
+     "path": "editions/archive/v1.4/Part_2_02.01_Superclean_v1.0",
+     "current": "chapter/2/1"
+    },
+    {
+     "part": 2,
+     "version": "v1.32",
+     "file": "Part_2_02a.00_Introduction_Superclean_v1.0",
+     "time": "2026-12-25T22:21:02Z",
+     "pages": 2,
+     "pdfKey": "63eb70267a2ff4af",
+     "code": "02a.00",
+     "name": "Part 2A introduction",
+     "path": "editions/archive/v1.4/Part_2_02a.00_Introduction_Superclean_v1.0",
+     "current": "chapter/2/100"
+    },
+    {
+     "part": 2,
+     "version": "v1.20",
+     "file": "Part_2_02a.05_Superclean_v1.0",
+     "time": "2026-12-25T22:21:08Z",
+     "pages": 9,
+     "pdfKey": "0c2239c98e026667",
+     "code": "02a.05",
+     "name": "Can the Complete System Work at Useful Scale?",
+     "path": "editions/archive/v1.4/Part_2_02a.05_Superclean_v1.0",
+     "current": "chapter/2/105"
+    },
+    {
+     "part": 2,
+     "version": "v3.27",
+     "file": "Part_2_02b.00_Introduction_Superclean_v1.1",
+     "time": "2026-12-26T04:41:23Z",
+     "pages": 3,
+     "pdfKey": "169a6a5a703d9ebc",
+     "code": "02b.00",
+     "name": "Part 2B introduction",
+     "path": "editions/archive/v1.4/Part_2_02b.00_Introduction_Superclean_v1.1",
+     "current": "chapter/2/200"
+    },
+    {
+     "part": 2,
+     "version": "v11.37",
+     "file": "Part_2_02b.10_Superclean_v1.0",
+     "time": "2026-12-25T22:21:20Z",
+     "pages": 24,
+     "pdfKey": "c40a113263b028bc",
+     "code": "02b.10",
+     "name": "Operating and Sustaining the Installed Network",
+     "path": "editions/archive/v1.4/Part_2_02b.10_Superclean_v1.0",
+     "current": "chapter/2/210"
+    },
+    {
+     "part": 2,
+     "version": "v1.0",
+     "file": "Part_2_Solution_Grading_Superclean_v1.0",
+     "time": "2026-12-25T22:22:14Z",
+     "pages": 80,
+     "pdfKey": "9c41ac5efa0ec0ef",
+     "code": "app",
+     "name": "Solution grading appendix",
+     "path": "editions/archive/v1.4/Part_2_Solution_Grading_Superclean_v1.0",
+     "current": "grades"
+    }
+   ]
   }
  ]
 };

@@ -344,3 +344,25 @@
   .repairHome .editionStrip .line{grid-template-columns:1fr;gap:6px}
   .repairHome .editionStrip .line a{font-size:18px;line-height:1.3}
 }
+
+/* Timestamped chapter releases, kept separate from the early combined volumes. */
+.pastCollections{margin:38px 0 54px}
+.pastCollections h2{font-size:clamp(30px,3.4cqw,44px);margin-bottom:16px}
+.pastCollections>p{max-width:67ch;font:20px/1.48 var(--serif);margin:0 0 24px}
+.pastCollections details{border-top:1px solid var(--line)}
+.pastCollections details:last-of-type{border-bottom:1px solid var(--line)}
+.pastCollections summary{padding:17px 0;font:600 17px/1.45 var(--sans);cursor:pointer}
+.pastCollections summary span{display:inline-block;font:14px/1.4 var(--sans);margin-left:10px;color:var(--muted)}
+.pastCollections ul{list-style:none;padding:0;margin:0}
+.pastCollections li{display:flex;align-items:center;gap:12px;border-top:1px solid var(--line)}
+.pastTitle{flex:1;display:grid;grid-template-columns:80px minmax(0,1fr);gap:10px;align-items:baseline;font:22px/1.22 var(--serif);letter-spacing:-.015em;padding:16px 0}
+.pastTitle small,.pastCode{display:block;font:14px/1.48 var(--sans);letter-spacing:normal;color:var(--muted);margin-top:6px}
+.pastCode{color:var(--rust);font-weight:550;margin:0}
+.pastPdf{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font:550 14px/1.4 var(--sans);border:1px solid var(--line);border-radius:4px;padding:9px 12px}
+.pastCollections .textLink{display:inline-flex;align-items:center;gap:6px;margin:22px 0 0;color:var(--rust)}
+@media(max-width:620px){
+ .pastTitle{display:block;font-size:20px;overflow-wrap:anywhere}
+ .pastTitle small,.pastCode{font-size:13px}
+ .pastCode{margin-bottom:4px}
+ .pastPdf{padding:10px}
+}
